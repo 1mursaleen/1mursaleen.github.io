@@ -1,0 +1,35 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+      time: "09:00"
+      timezone: Asia/Karachi
+    groups:
+      # three ships breaking changes in 0.x minors, so it gets its own PR.
+      three:
+        patterns: ["three", "@types/three"]
+      astro:
+        patterns: ["astro", "@astrojs/*"]
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+    ignore:
+      # @astrojs/check supports TypeScript 5 and 6 only. Remove once it accepts 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: "09:00"
+      timezone: Asia/Karachi
+    groups:
+      actions:
+        patterns: ["*"]

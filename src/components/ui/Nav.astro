@@ -1,11 +1,13 @@
 ---
 import { profile } from '../../data/profile';
 const path = Astro.url.pathname;
+// Keep /ai/ in the address bar when the homepage is opened there.
+const home = path === '/ai/' ? '/ai/' : '/';
 const links = [
-  { href: '/#top', label: 'Intro' },
-  { href: '/#deliver', label: 'Delivery' },
-  { href: '/#work', label: 'Work' },
-  { href: '/#volunteering', label: 'Volunteering' },
+  { href: `${home}#top`, label: 'Intro' },
+  { href: `${home}#deliver`, label: 'Delivery' },
+  { href: `${home}#work`, label: 'Work' },
+  { href: `${home}#volunteering`, label: 'Volunteering' },
   { href: '/blog/', label: 'Blog' },
   { href: '/books/', label: 'Books' },
 ];
@@ -13,7 +15,7 @@ const links = [
 
 <nav class="site-nav" aria-label="Primary">
   <div class="container site-nav__inner">
-    <a href="/" class="site-nav__brand" aria-label={`${profile.name}, home`}>
+    <a href={home} class="site-nav__brand" aria-label={`${profile.name}, home`}>
       <span class="site-nav__mark" aria-hidden="true"></span>
       <span class="site-nav__name">{profile.name}</span>
       <span class="site-nav__role mono-sm">{profile.positioningShort}</span>

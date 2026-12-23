@@ -7,7 +7,7 @@ import abbr from './src/integrations/abbr';
 export default defineConfig({
   site: 'https://1mursaleen.github.io',
   trailingSlash: 'always',
-  integrations: [mdx(), sitemap(), abbr()],
+  integrations: [mdx(), sitemap({ filter: (page) => new URL(page).pathname !== '/ai/' }), abbr()],
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   fonts: [
     {

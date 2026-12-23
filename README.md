@@ -47,6 +47,10 @@ public/           favicon, robots.txt, .well-known/agent-card.json, textures/lan
 
 All content is server-rendered and visible without JavaScript. Motion only adds emphasis.
 
+## The /ai address
+
+The homepage is also served at `/ai/` (GitHub Pages redirects `/ai` there), so a shared link signals AI at a glance. `src/pages/ai.astro` renders `index.astro`; there is no second copy to maintain. Its canonical URL is the root and it is left out of the sitemap.
+
 ## Commands
 
 ```sh

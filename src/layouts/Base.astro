@@ -26,7 +26,9 @@ const {
 } = Astro.props;
 
 const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — ${profile.positioning}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+// /ai/ is the homepage at a second address: search engines get the root, shared links keep /ai/.
+const canonical = Astro.url.pathname === '/ai/' ? new URL('/', Astro.site) : pageUrl;
 const ld = jsonLd ?? personJsonLd();
 ---
 
@@ -51,7 +53,7 @@ const ld = jsonLd ?? personJsonLd();
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:image" content={new URL('/og/default.svg', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />

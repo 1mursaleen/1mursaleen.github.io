@@ -26,7 +26,7 @@ public/           favicon, robots.txt, .well-known/agent-card.json, textures/lan
 
 ## The Drop section
 
-`src/components/home/Drop.astro` is a 600vh scroll container with a sticky canvas. `src/lib/gl/drop/scene.ts` rebuilds the drop.peachworlds.com scene from its scene state using the original Peach Worlds assets in `public/drop/` (rock, hand, ring and animated sphere GLBs with Draco compression, studio EXR environment, looping gradient video), used with permission from Peach Worlds. Water normal maps are from the three.js examples (MIT); Draco decoders are in `public/draco/`. Timeline: camera descends y 11.4 → −0.4, the sphere shrinks, ignites into an animated gradient between 27.7% and 32.3%, a glowing ring rotates between 19% and 35%, rubble and a reflective floor wait at the bottom. Text beats are `[data-beat="start-end"]` overlays faded by scroll progress. The Drop sits inside the introduction, right after the first-person hero copy: the opening beat announces the three pillars, three beats carry them, the closing beat points to the delivery section. Under reduced motion or without WebGL the section collapses to normal flow with all beats visible.
+`src/components/home/Drop.astro` is a 600vh scroll container with a sticky canvas. `src/lib/gl/drop/scene.ts` rebuilds the drop.peachworlds.com scene from its scene state using the original Peach Worlds assets in `public/drop/` (rock, hand, ring and animated sphere GLBs with Draco compression, studio EXR environment, looping gradient video), used with permission from Peach Worlds. The water effect (`src/lib/gl/vendor/`) is vendored from three.js r187 because r188 removed it. Water normal maps are from the three.js examples (MIT); Draco decoders are in `public/draco/`. Timeline: camera descends y 11.4 → −0.4, the sphere shrinks, ignites into an animated gradient between 27.7% and 32.3%, a glowing ring rotates between 19% and 35%, rubble and a reflective floor wait at the bottom. Text beats are `[data-beat="start-end"]` overlays faded by scroll progress. The Drop sits inside the introduction, right after the first-person hero copy: the opening beat announces the three pillars, three beats carry them, the closing beat points to the delivery section. Under reduced motion or without WebGL the section collapses to normal flow with all beats visible.
 
 ## orgnzm.studio pieces (used with permission)
 
@@ -60,6 +60,12 @@ npm run check     # astro check (types)
 ## Deploy
 
 `.github/workflows/deploy.yml` builds on push to `main` and publishes to GitHub Pages. The site URL is configured in `astro.config.mjs` (`site`). To serve at the root of `1mursaleen.github.io`, the repository must be named `1mursaleen.github.io`; the old `resume` and `books` project repos should be archived or redirected so only one public timeline exists.
+
+## Dependency updates
+
+- `.github/dependabot.yml` opens grouped npm and GitHub Actions update PRs monthly; security fixes arrive as they are published. `.github/workflows/ci.yml` builds and type-checks every PR.
+- `overrides` in `package.json` lifts `css-select`, `css-what` and `domutils` to patched releases. Remove it once `svgo` depends on them itself.
+- TypeScript stays on 6 until `@astrojs/check` accepts 7.
 
 ## Honesty guardrails (do not edit away)
 

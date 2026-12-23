@@ -7,7 +7,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
-import { Water } from 'three/addons/objects/Water2.js';
+import { Water } from '../vendor/Water2.js';
 import type { MotionTier } from '../../motion/prefs';
 
 /**

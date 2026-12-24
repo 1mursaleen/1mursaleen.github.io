@@ -10,8 +10,12 @@ const sorted = [...caseStudies].sort((a, b) => a.order - b.order);
   description="Seven systems with stakes: national health infrastructure, satellite ground segment, the SAP-recommended successor HIS, Tribal climate monitoring, private lending, regulated French finance, and the events platform that went 20x."
   eyebrow="Work"
   heading="Seven systems.<br />Each with <span class='accent'>stakes.</span>"
+  sections={[
+    { id: 'systems', label: 'Systems' },
+    { id: 'more', label: 'More work' },
+  ]}
 >
-  <section class="container section--tight">
+  <section class="container section--tight" id="systems">
     <ol class="list">
       {sorted.map((cs) => (
         <li class="row" data-reveal="fade">
@@ -31,7 +35,7 @@ const sorted = [...caseStudies].sort((a, b) => a.order - b.order);
         </li>
       ))}
     </ol>
-    <div class="more">
+    <div class="more" id="more">
       <p class="eyebrow">More work</p>
       <ul class="more__list">
         {secondaryProjects.map((p) => (

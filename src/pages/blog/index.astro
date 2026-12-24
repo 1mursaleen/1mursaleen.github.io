@@ -12,8 +12,9 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   eyebrow="Blog"
   heading="Harness exposés<br />as <span class='accent'>proof of craft.</span>"
   lede="Concrete write-ups of how the delivery system actually works: the orchestrator loop, the roles, the files that hold state, the gates that make speed safe."
+  sections={[{ id: 'posts', label: 'Posts' }]}
 >
-  <section class="container section--tight posts">
+  <section class="container section--tight posts" id="posts">
     <ol class="posts__list">
       {posts.map((p) => (
         <li class="posts__item" data-reveal="fade">

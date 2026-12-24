@@ -19,6 +19,14 @@ const cases = [
   heading="You built it with AI.<br />Let’s make it <span class='accent'>production-ready.</span>"
   lede={rescue.lede}
   jsonLd={[personJsonLd(), ...rescueJsonLd()]}
+  sections={[
+    { id: 'problems', label: 'Problems' },
+    { id: 'offers', label: 'Offers' },
+    { id: 'process', label: 'Process' },
+    { id: 'why', label: 'Why me' },
+    { id: 'questions', label: 'Questions' },
+    { id: 'assessment', label: 'Assessment' },
+  ]}
 >
   <div class="container cta">
     <a class="btn btn--accent" href="#assessment">Request an App Assessment <span class="arrow">→</span></a>

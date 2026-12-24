@@ -4,6 +4,12 @@ import SiteSources from '../components/ui/SiteSources.astro';
 import { services } from '../data/services';
 import { buildMailto } from '../lib/hire';
 const engagementFor = (id: string) => (id === 'leadership' ? 'leadership-role' : id === 'advisory' ? 'advisory' : 'fixed-scope-delivery');
+const mapLabel: Record<string, string> = {
+  'agentic-delivery': 'Delivery',
+  advisory: 'Advisory',
+  leadership: 'Leadership',
+  'ai-app-rescue': 'Rescue',
+};
 ---
 
 <Page
@@ -12,6 +18,7 @@ const engagementFor = (id: string) => (id === 'leadership' ? 'leadership-role' :
   eyebrow="Services"
   heading="Lead the org.<br />Or ship the <span class='accent'>module.</span>"
   lede="Leadership first. The agent-ready machinery is the shared DNA; the story on top is leader-scale: government and enterprise delivery, not gig work."
+  sections={[...services.map((s) => ({ id: s.id, label: mapLabel[s.id] ?? s.title })), { id: 'sources', label: 'Sources' }]}
 >
   <section class="container section--tight svc">
     {services.map((s) => (

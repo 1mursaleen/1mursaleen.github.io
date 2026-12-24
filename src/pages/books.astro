@@ -8,8 +8,9 @@ import { booksRead, booksToRead, booksFraming } from '../data/books';
   description={`Reading list: ${booksFraming}`}
   eyebrow="Books"
   heading="Mostly leadership,<br />communication, and<br /><span class='accent'>building companies.</span>"
+  sections={[{ id: 'reading-list', label: 'Reading list' }]}
 >
-  <section class="container section--tight books">
+  <section class="container section--tight books" id="reading-list">
     <div class="books__col">
       <p class="eyebrow"><span class="num">Read</span> · {booksRead.length}</p>
       <ol class="books__list">

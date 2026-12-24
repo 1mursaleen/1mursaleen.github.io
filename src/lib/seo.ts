@@ -1,4 +1,5 @@
 import { profile } from '../data/profile';
+import { rescue, rescueOffers, rescueFaqs } from '../data/rescue';
 import type { CaseStudy } from '../data/types';
 
 export function personJsonLd() {
@@ -56,4 +57,43 @@ export function articleJsonLd(opts: { title: string; description: string; url: s
     dateModified: opts.dateModified ?? opts.datePublished,
     author: { '@type': 'Person', name: profile.name, url: profile.site },
   };
+}
+
+export function rescueJsonLd() {
+  const url = `${profile.site}${rescue.path}`;
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: rescue.name,
+      alternateName: rescue.shortName,
+      serviceType: 'Vibe coding rescue and production engineering',
+      description: rescue.description,
+      url,
+      provider: { '@type': 'Person', name: profile.name, url: profile.site },
+      audience: { '@type': 'Audience', audienceType: rescue.audience },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: rescue.name,
+        itemListElement: rescueOffers.map((o) => ({
+          '@type': 'Offer',
+          url: `${url}#${o.id}`,
+          itemOffered: { '@type': 'Service', name: o.title, description: o.body },
+        })),
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Services', item: `${profile.site}/services/` },
+        { '@type': 'ListItem', position: 2, name: rescue.name, item: url },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: rescueFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ];
 }

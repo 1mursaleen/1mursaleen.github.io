@@ -140,6 +140,8 @@ export interface Service {
   scope: string[];
   fit: string;
   primary?: boolean;
+  /** Dedicated page with its own enquiry form (at #assessment) */
+  page?: string;
 }
 
 export interface Faq {

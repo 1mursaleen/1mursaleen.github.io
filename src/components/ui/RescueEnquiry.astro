@@ -1,0 +1,123 @@
+---
+import { profile } from '../../data/profile';
+import { rescueFields, rescueSubject } from '../../lib/rescueEnquiry';
+// Without JavaScript the browser hands the same fields to the mail app through the form action.
+const action = `mailto:${profile.email}?subject=${encodeURIComponent(rescueSubject)}`;
+---
+
+<form class="enq" action={action} method="post" enctype="text/plain" data-rescue-form data-email={profile.email}>
+  {rescueFields.map((f) => {
+    const id = `enq-${f.id}`;
+    const common = { id, name: f.id, required: f.required, 'aria-describedby': f.hint ? `${id}-hint` : undefined };
+    return (
+      <div class:list={['enq__field', { 'enq__field--wide': f.multiline }]}>
+        <label for={id}>{f.label}{!f.required && <span class="enq__optional"> (optional)</span>}</label>
+        {f.hint && <p class="enq__hint" id={`${id}-hint`}>{f.hint}</p>}
+        {f.options ? (
+          <select {...common}>
+            <option value="">Choose one</option>
+            {f.options.map((o) => <option>{o}</option>)}
+          </select>
+        ) : f.multiline ? (
+          <textarea {...common} rows="5" maxlength={f.maxLength} data-lenis-prevent />
+        ) : (
+          <input {...common} type="text" maxlength={f.maxLength} autocomplete={f.autocomplete ?? 'off'} />
+        )}
+      </div>
+    );
+  })}
+  <div class="enq__field--wide enq__submit">
+    <p class="enq__hint">This opens an email in your own mail app with your answers filled in. Nothing leaves this page until you press send there. Please leave out passwords and API keys.</p>
+    <button type="submit" class="btn btn--accent">Request an App Assessment <span class="arrow">→</span></button>
+    <div class="enq__after" data-rescue-after role="status"></div>
+    <template data-rescue-done>
+      <p>Check your mail app: the enquiry should be there, ready to send. If nothing opened, copy the enquiry and send it to <a class="link" href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
+      <button type="button" class="btn" data-rescue-copy>Copy the enquiry</button>
+    </template>
+  </div>
+</form>
+
+<script>
+  import { buildRescueBody, buildRescueMailto, type RescueEnquiry } from '../../lib/rescueEnquiry';
+
+  const form = document.querySelector<HTMLFormElement>('[data-rescue-form]');
+  if (form) {
+    const read = () => Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v)])) as RescueEnquiry;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      window.location.href = buildRescueMailto(form.dataset.email!, read());
+      const after = form.querySelector('[data-rescue-after]')!;
+      if (after.childElementCount) return;
+      after.append(form.querySelector<HTMLTemplateElement>('[data-rescue-done]')!.content.cloneNode(true));
+      const copy = after.querySelector<HTMLButtonElement>('[data-rescue-copy]')!;
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(buildRescueBody(read()));
+          copy.textContent = 'Copied';
+        } catch {
+          copy.textContent = 'Copying was blocked by your browser';
+        }
+        setTimeout(() => (copy.textContent = 'Copy the enquiry'), 2500);
+      });
+    });
+  }
+</script>
+
+<style>
+  .enq {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m) var(--space-l);
+  }
+  .enq__field {
+    display: grid;
+    gap: var(--space-3xs);
+    align-content: end;
+  }
+  .enq__field--wide {
+    grid-column: 1 / -1;
+  }
+  @media (max-width: 700px) {
+    .enq {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .enq__optional,
+  .enq__hint {
+    color: var(--fg-muted);
+  }
+  .enq__hint {
+    font-size: var(--step--1);
+    max-width: 62ch;
+  }
+  .enq input,
+  .enq select,
+  .enq textarea {
+    width: 100%;
+    min-height: 3rem;
+    margin-top: var(--space-3xs);
+    padding: 0.7em 0.9em;
+    /* 16px minimum: iOS zooms the page into smaller fields */
+    font: inherit;
+    color: var(--fg);
+    background: var(--bg-0);
+    border: 1px solid var(--fg-dim);
+    border-radius: 8px;
+  }
+  .enq textarea {
+    resize: vertical;
+  }
+  .enq :is(input, select, textarea, button):focus-visible {
+    outline: 3px solid var(--fg);
+    outline-offset: 2px;
+  }
+  .enq__submit,
+  .enq__after {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: start;
+  }
+  .enq__after:empty {
+    display: none;
+  }
+</style>

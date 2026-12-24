@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { profile } from '../data/profile';
 import { caseStudies } from '../data/caseStudies';
+import { rescue } from '../data/rescue';
 import { expandText } from '../lib/abbr';
 
 export const GET: APIRoute = () => {
@@ -31,6 +32,7 @@ export const GET: APIRoute = () => {
     `- [All case studies](${s}/work/)`,
     ...[...caseStudies].sort((a, b) => a.order - b.order).map((c) => `- [${c.title}](${s}/work/${c.slug}/): ${c.client}, ${c.period}, ${c.teamSize}`),
     `- [Services](${s}/services/)`,
+    `- [${rescue.name}](${s}${rescue.path}): ${rescue.description}`,
     `- [Blog](${s}/blog/)`,
     `- [Books](${s}/books/)`,
     `- [Sources](${s}/sources/)`,

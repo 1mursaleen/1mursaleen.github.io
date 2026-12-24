@@ -1,0 +1,263 @@
+---
+import Page from '../layouts/Page.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import RescueEnquiry from '../components/ui/RescueEnquiry.astro';
+import { getCaseStudy } from '../data/caseStudies';
+import { rescue, rescueProblems, rescueOffers, rescueSteps, rescueReasons, rescueFaqs } from '../data/rescue';
+import { personJsonLd, rescueJsonLd } from '../lib/seo';
+
+const cases = [
+  { cs: getCaseStudy('mortgage-automator')!, line: 'A roughly one-year loan-origination roadmap shipped in a few months, on a platform private lenders run their business on.' },
+  { cs: getCaseStudy('primexis-aplitec')!, line: 'Legacy finance systems automated for two French firms by five engineers, from requirements to final delivery, in a regulated domain.' },
+];
+---
+
+<Page
+  title={rescue.name}
+  description={rescue.description}
+  eyebrow={rescue.name}
+  heading="You built it with AI.<br />Let’s make it <span class='accent'>production-ready.</span>"
+  lede={rescue.lede}
+  jsonLd={[personJsonLd(), ...rescueJsonLd()]}
+>
+  <div class="container cta">
+    <a class="btn btn--accent" href="#assessment">Request an App Assessment <span class="arrow">→</span></a>
+    <a class="btn" href="/work/">Explore my engineering experience <span class="arrow">→</span></a>
+  </div>
+
+  <section class="section section--line" id="problems">
+    <div class="container">
+      <SectionHeader n="01" label="Problems I solve" title="The demo worked.<br />Then came <span class='accent'>real users.</span>" />
+      <ul class="problems">
+        {rescueProblems.map((p) => (
+          <li class="item" data-reveal="fade">
+            <h3 class="display display-5">{p.title}</h3>
+            <p class="muted">{p.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section ink" id="offers">
+    <div class="container">
+      <SectionHeader n="02" label="Service offerings" title="Start with an <span class='accent'>assessment.</span>" lede={rescue.pricing} />
+      <ol class="offers">
+        {rescueOffers.map((o, i) => (
+          <li id={o.id} class:list={['card offer', { 'offer--first': i === 0 }]}>
+            <span class="mono num">{o.n}</span>
+            <h3 class="display display-5">{o.title}</h3>
+            <p>{o.body}</p>
+            <ul class="offer__includes">
+              {o.includes.map((line) => <li>{line}</li>)}
+            </ul>
+            <p class="offer__when"><span class="mono-sm">Right when</span><br />{o.when}</p>
+            {i === 0 && <a class="btn btn--accent" href="#assessment">Request an App Assessment <span class="arrow">→</span></a>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="container">
+      <SectionHeader n="03" label="How it works" title="From first look to <span class='accent'>steady running.</span>" />
+      <ol class="steps">
+        {rescueSteps.map((s, i) => (
+          <li class="item" data-reveal="fade">
+            <span class="mono num">0{i + 1}</span>
+            <h3 class="display display-5">{s.title}</h3>
+            <p class="muted">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--line" id="why">
+    <div class="container">
+      <SectionHeader n="04" label="Why work with me" title="An engineer who has <span class='accent'>shipped the hard version.</span>" />
+      <ul class="reasons">
+        {rescueReasons.map((r) => (
+          <li class="item" data-reveal="fade">
+            <h3 class="display display-5">{r.title}</h3>
+            <p class="muted">{r.body}</p>
+            <a class="link-arrow" href={r.link.href}>{r.link.label} <span class="arrow">→</span></a>
+          </li>
+        ))}
+      </ul>
+      <div class="cases">
+        <h3 class="display display-4">The delivery system, at work</h3>
+        <p class="lede muted">Neither of these was a rescue. They are here because your app would get the same way of working: AI-orchestrated delivery, end to end, with engineering oversight.</p>
+        <ul class="cases__list">
+          {cases.map(({ cs, line }) => (
+            <li class="card cases__card">
+              <span class="mono-sm">{cs.domain}</span>
+              <h4 class="display display-5">{cs.client}</h4>
+              <p>{line}</p>
+              <a class="link-arrow" href={`/work/${cs.slug}/`}>Read the {cs.client} case study <span class="arrow">→</span></a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="questions">
+    <div class="container split">
+      <SectionHeader n="05" label="Questions" title="Before you <span class='accent'>ask.</span>" />
+      <div class="faq">
+        {rescueFaqs.map((f) => (
+          <details class="faq__item">
+            <summary>
+              <h3 class="faq__q">{f.q}</h3>
+              <span class="faq__plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq__a">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="assessment">
+    <div class="container split">
+      <SectionHeader
+        n="06"
+        label="Request an assessment"
+        title="Tell me about <span class='accent'>your app.</span>"
+        lede="A few honest lines are enough. I read every enquiry and reply myself."
+      />
+      <RescueEnquiry />
+    </div>
+  </section>
+</Page>
+
+<style>
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    padding-bottom: var(--section-pad);
+  }
+  .problems,
+  .steps,
+  .reasons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: var(--space-xl) var(--space-l);
+  }
+  .reasons {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  }
+  /* An odd number of problems: the last one closes the list on its own row */
+  .problems .item:last-child {
+    grid-column: 1 / -1;
+  }
+  .item {
+    display: grid;
+    gap: var(--space-xs);
+    align-content: start;
+    justify-items: start;
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--line-strong);
+  }
+  .offers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    gap: var(--space-l);
+  }
+  .offer {
+    display: grid;
+    gap: var(--space-m);
+    align-content: start;
+    justify-items: start;
+  }
+  .offer--first {
+    border-color: var(--yellow);
+  }
+  .offer__includes {
+    display: grid;
+    gap: var(--space-2xs);
+    color: var(--fg-muted);
+  }
+  .offer__includes li {
+    position: relative;
+    padding-left: 1.4em;
+  }
+  .offer__includes li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent-text);
+  }
+  .cases {
+    display: grid;
+    gap: var(--space-m);
+    margin-top: var(--space-3xl);
+  }
+  .cases__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: var(--space-l);
+    margin-top: var(--space-s);
+  }
+  .cases__card {
+    display: grid;
+    gap: var(--space-s);
+    align-content: start;
+    justify-items: start;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+  .split :global(.section-head) {
+    margin-bottom: 0;
+  }
+  @media (max-width: 900px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+  }
+  .faq {
+    border-top: 1px solid var(--line);
+  }
+  .faq__item {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq__item summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-m);
+    align-items: center;
+    padding-block: var(--space-m);
+    cursor: pointer;
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__q {
+    font-family: var(--font-display), sans-serif;
+    font-weight: var(--w-bold);
+    font-size: var(--step-1);
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+  .faq__plus {
+    font-size: var(--step-2);
+    transition: transform var(--dur-1) var(--ease-out);
+  }
+  .faq__item[open] .faq__plus {
+    transform: rotate(45deg);
+  }
+  .faq__a {
+    padding-bottom: var(--space-m);
+    max-width: 70ch;
+  }
+</style>

@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { profile } from '../data/profile';
+import { rescue } from '../data/rescue';
 import { hireBriefSchema } from '../lib/hire';
+import { rescueEnquirySchema, rescueSubject } from '../lib/rescueEnquiry';
 
 export const GET: APIRoute = () => {
   const doc = {
@@ -26,6 +28,7 @@ export const GET: APIRoute = () => {
     components: {
       schemas: {
         HireBrief: hireBriefSchema,
+        AppRescueEnquiry: rescueEnquirySchema,
         WorkIndex: {
           type: 'object',
           properties: {
@@ -68,6 +71,15 @@ export const GET: APIRoute = () => {
       to: profile.email,
       subject: `Hire brief for ${profile.name}`,
       bodySchema: '#/components/schemas/HireBrief',
+      instructions: `${profile.site}/AGENTS.md`,
+    },
+    'x-app-rescue-protocol': {
+      service: rescue.name,
+      page: `${profile.site}${rescue.path}`,
+      transport: 'email',
+      to: profile.email,
+      subject: rescueSubject,
+      bodySchema: '#/components/schemas/AppRescueEnquiry',
       instructions: `${profile.site}/AGENTS.md`,
     },
   };

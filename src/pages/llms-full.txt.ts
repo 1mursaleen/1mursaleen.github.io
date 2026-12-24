@@ -11,9 +11,11 @@ import { impactThread, volunteer, impactSummary } from '../data/impact';
 import { secondaryProjects } from '../data/secondary';
 import { booksRead, booksToRead, booksFraming } from '../data/books';
 import { services } from '../data/services';
+import { rescue, rescueProblems, rescueOffers, rescueSteps, rescueFaqs } from '../data/rescue';
 import { faqs } from '../data/faq';
 import { sourceGroups } from '../data/sources';
 import { hireBriefTemplate } from '../lib/hire';
+import { rescueSubject } from '../lib/rescueEnquiry';
 import { expandText } from '../lib/abbr';
 
 export const GET: APIRoute = () => {
@@ -99,7 +101,21 @@ export const GET: APIRoute = () => {
     p(x.body);
     p(`Scope: ${x.scope.join('; ')}.`);
     p(`Good fit: ${x.fit}`);
+    if (x.page) p(`Page: ${s}${x.page}`);
   });
+
+  h(rescue.name);
+  p(`URL: ${s}${rescue.path}`);
+  p(rescue.lede);
+  p(`For: ${rescue.audience}`);
+  p('Problems it solves:');
+  rescueProblems.forEach((x) => p(`- ${x.title}. ${x.body}`));
+  p('Offerings:');
+  rescueOffers.forEach((x) => p(`${x.n}. ${x.title}. ${x.body} Includes: ${x.includes.join('; ')}. Right when: ${x.when}`));
+  p(`Process: ${rescueSteps.map((x) => x.title).join(' → ')}.`);
+  p(`Pricing: ${rescue.pricing}`);
+  p(`Enquire: ${s}${rescue.path}#assessment, or email ${profile.email} with the subject "${rescueSubject}".`);
+  rescueFaqs.forEach((f) => p(`Q: ${f.q}\nA: ${f.a}\n`));
 
   h('Books');
   p(booksFraming);

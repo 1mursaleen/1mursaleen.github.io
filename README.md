@@ -14,7 +14,7 @@ Content-dense, motion-rich portfolio built with Astro 7, Three.js, GSAP and Leni
 ## Structure
 
 ```
-src/data/         facts: profile, timeline, caseStudies, chapters, stats, clients, stack, aiSystem, evidence, impact, services, faq, books, sources
+src/data/         facts: profile, timeline, caseStudies, chapters, stats, clients, stack, aiSystem, evidence, impact, services, rescue, faq, books, sources
 src/components/   home/* homepage sections: Hero → Drop → IntroFacts → Marquee → Orchestrator (how I deliver, incl. stack and offers) → Journey (work and journey, incl. impact thread) → Volunteering → Contact → AgentReady → Faq → Writing → Reading · ui/* shared pieces · gl/GlHost.astro WebGL host
 src/layouts/      Base (shell, fonts, SEO, canvas, motion bootstrap) · CaseStudy · Article · Page
 src/lib/motion/   GSAP + Lenis: declarative data-reveal / data-counter / data-scramble / data-parallax / data-draw / data-tilt
@@ -51,6 +51,10 @@ All content is server-rendered and visible without JavaScript. Motion only adds 
 ## The /ai address
 
 The homepage is also served at `/ai/` (GitHub Pages redirects `/ai` there), so a shared link signals AI at a glance. `src/pages/ai.astro` renders `index.astro`; there is no second copy to maintain. Its canonical URL is the root and it is left out of the sitemap.
+
+## The app rescue page
+
+`/vibecode-app-rescue/` sells one service. Its copy lives in `src/data/rescue.ts`, which also feeds the fourth entry in `services.ts` and the agent files. The enquiry form (`src/components/ui/RescueEnquiry.astro`, fields in `src/lib/rescueEnquiry.ts`) has no backend: it opens a pre-filled email in the visitor's mail app. The service is commercial only and stays out of `/resume.json`.
 
 ## Commands
 

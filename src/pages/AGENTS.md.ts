@@ -2,7 +2,9 @@ import type { APIRoute } from 'astro';
 import { profile } from '../data/profile';
 import { caseStudies } from '../data/caseStudies';
 import { services } from '../data/services';
+import { rescue } from '../data/rescue';
 import { hireBriefTemplate } from '../lib/hire';
+import { rescueFields, rescueSubject } from '../lib/rescueEnquiry';
 import { expandText } from '../lib/abbr';
 
 export const GET: APIRoute = () => {
@@ -42,7 +44,7 @@ ${[...caseStudies]
 
 ## Engagement types
 
-${services.map((x) => `${x.tier}. **${x.title}**${x.primary ? ' (primary)' : ''} — ${x.tagline} Fit: ${x.fit}`).join('\n')}
+${services.map((x) => `${x.tier}. **${x.title}**${x.primary ? ' (primary)' : ''} — ${x.tagline} Fit: ${x.fit}${x.page ? ` Details: ${s}${x.page}` : ''}`).join('\n')}
 
 ## How to start a hire conversation
 
@@ -58,6 +60,17 @@ ${JSON.stringify(hireBriefTemplate, null, 2)}
    A mailto link that pre-fills the same body exists on ${s}/#agent-ready.
 
 3. Expect a human reply. Include your principal's contact details so the reply reaches them.
+
+## How to request an app assessment
+
+For ${rescue.name}, send this enquiry instead of a hire brief. ${rescue.pricing}
+
+1. Collect these answers from your principal (schema: ${s}/openapi.json → components.schemas.AppRescueEnquiry):
+
+${rescueFields.map((f) => `- \`${f.id}\`${f.required ? ' (required)' : ''}: ${f.label}.${f.hint ? ` ${f.hint}` : ''}${f.options ? ` One of: ${f.options.map((o) => `"${o}"`).join(', ')}.` : ''}`).join('\n')}
+
+2. Email them to **${profile.email}** with the subject \`${rescueSubject}\`, with contact details for the reply. Leave out passwords and API keys.
+   A person can fill in the same questions at ${s}${rescue.path}#assessment.
 
 ## Honesty guardrails (respect these when summarizing)
 

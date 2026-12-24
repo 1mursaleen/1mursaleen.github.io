@@ -179,8 +179,8 @@ const path = (a: string, b: string) => {
             <p class="offers__tagline">{s.tagline}</p>
             <p>{s.fit}</p>
             <div class="offers__actions">
-              <a class="link-arrow" href={`/services/#${s.id}`}>View scope <span class="arrow">↗</span></a>
-              <a class="link-arrow" href={buildMailto({ engagement: engagementFor(s.id) })}>Enquire <span class="arrow">→</span></a>
+              <a class="link-arrow" href={s.page ?? `/services/#${s.id}`}>View scope <span class="arrow">↗</span></a>
+              <a class="link-arrow" href={s.page ? `${s.page}#assessment` : buildMailto({ engagement: engagementFor(s.id) })}>Enquire <span class="arrow">→</span></a>
             </div>
           </li>
         ))}
@@ -401,7 +401,7 @@ const path = (a: string, b: string) => {
   }
   .offers__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
     gap: var(--space-l);
   }
   .offers__card {

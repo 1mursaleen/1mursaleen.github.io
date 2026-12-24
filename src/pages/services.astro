@@ -7,7 +7,7 @@ const engagementFor = (id: string) => (id === 'leadership' ? 'leadership-role' :
 
 <Page
   title="Services"
-  description="Engineering leadership, fixed-scope agentic delivery, and delivery-system advisory. PRD → Delivery → Maintenance, full lifecycle, agentically."
+  description="Engineering leadership, fixed-scope agentic delivery, delivery-system advisory, and rescue for AI-built apps. PRD → Delivery → Maintenance, full lifecycle, agentically."
   eyebrow="Services"
   heading="Lead the org.<br />Or ship the <span class='accent'>module.</span>"
   lede="Leadership first. The agent-ready machinery is the shared DNA; the story on top is leader-scale: government and enterprise delivery, not gig work."
@@ -32,7 +32,11 @@ const engagementFor = (id: string) => (id === 'leadership' ? 'leadership-role' :
             <p class="eyebrow">Good fit</p>
             <p class="muted">{s.fit}</p>
           </div>
-          <a class="btn" href={buildMailto({ engagement: engagementFor(s.id) })}>Enquire about this <span class="arrow">→</span></a>
+          {s.page ? (
+            <a class="btn" href={s.page}>Explore {s.title} <span class="arrow">→</span></a>
+          ) : (
+            <a class="btn" href={buildMailto({ engagement: engagementFor(s.id) })}>Enquire about this <span class="arrow">→</span></a>
+          )}
         </div>
       </article>
     ))}

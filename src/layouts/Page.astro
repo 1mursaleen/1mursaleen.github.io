@@ -7,11 +7,12 @@ interface Props {
   eyebrow: string;
   heading: string;
   lede?: string;
+  jsonLd?: Record<string, unknown>[];
 }
-const { title, description, eyebrow, heading, lede } = Astro.props;
+const { title, description, eyebrow, heading, lede, jsonLd } = Astro.props;
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} jsonLd={jsonLd}>
   <main>
     <header class="page__head container">
       <p class="eyebrow">{eyebrow}</p>

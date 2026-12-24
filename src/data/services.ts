@@ -1,4 +1,5 @@
 import type { Service } from './types';
+import { rescue, rescueOffers } from './rescue';
 
 export const services: Service[] = [
   {
@@ -46,5 +47,16 @@ export const services: Service[] = [
       'Hiring, team-lead coaching, architecture and quality governance across Laravel and Node.js stacks',
     ],
     fit: 'Companies with 20 to 200 engineers that want velocity without quality drift, or enterprises modernizing delivery.',
+  },
+  {
+    id: 'ai-app-rescue',
+    tier: '04',
+    title: rescue.shortName,
+    tagline: 'You built it with AI. I make it production-ready.',
+    body:
+      'For apps built with AI tools that are breaking in production, struggling to scale, or almost ready to launch. It starts with a technical assessment and a prioritized plan. From there I can repair it, strengthen or rebuild the foundation, and keep it maintained.',
+    scope: rescueOffers.map((o) => `${o.title}: ${o.short}`),
+    fit: rescue.audience,
+    page: rescue.path,
   },
 ];

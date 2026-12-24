@@ -1,6 +1,6 @@
-/** Enquiry for the app rescue service. Shared by the form, its browser script and the agent files,
+/** Enquiry for VibeCode Rescue. Shared by the form, its browser script and the agent files,
  *  so it imports nothing: the whole module ships to the browser. */
-export const rescueSubject = 'App assessment request';
+export const rescueSubject = 'VibeCode Rescue: app assessment request';
 
 export interface RescueField {
   id: 'name' | 'application' | 'technology' | 'stage' | 'problems' | 'outcome' | 'budget' | 'timeline';

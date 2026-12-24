@@ -35,7 +35,7 @@ public/           favicon, robots.txt, .well-known/agent-card.json, textures/lan
 ## Satellite scene and navigation
 
 - `src/lib/gl/scenes/satellites.ts` (orbit chapter and the Eutelsat case study): a modeled spacecraft (gold bus, gridded solar wings, parabolic dish, mast) in an inclined orbit around a land-dotted Earth, holding a signal beam on the Paris ground station while in view, with two small companions, the OneWeb-style LEO shell and the GEO ring. Camera orbit is steered by scroll progress.
-- `src/components/ui/Nav.astro`: the top bar on every page, holding the page links, with the app rescue page first. Below 920px they sit behind a Menu button (`<details>`, no JavaScript needed).
+- `src/components/ui/Nav.astro`: the top bar on every page, holding the page links, with the VibeCode Rescue page first. Below 980px they sit behind a Menu button (`<details>`, no JavaScript needed).
 - `src/components/ui/SectionNav.astro`: thin bar under the top bar, on the homepage only (`/` and `/ai/`), holding the in-page `#` links. A small script marks the current section; the progress line is CSS (`animation-timeline: scroll()`). Bar heights are `--nav-h` and `--subnav-h` in `tokens.css`, which also set where anchored sections stop.
 
 ## Motion tiers
@@ -56,7 +56,7 @@ The homepage is also served at `/ai/` (GitHub Pages redirects `/ai` there), so a
 
 The source list (`src/data/sources.ts`) is a section of the Services page, `/services/#sources`. `/sources/` redirects there (`redirects` in `astro.config.mjs`).
 
-## The app rescue page
+## The VibeCode Rescue page
 
 `/vibecode-app-rescue/` sells one service. Its copy lives in `src/data/rescue.ts`, which also feeds the fourth entry in `services.ts` and the agent files. The enquiry form (`src/components/ui/RescueEnquiry.astro`, fields in `src/lib/rescueEnquiry.ts`) has no backend: it opens a pre-filled email in the visitor's mail app. The service is commercial only and stays out of `/resume.json`.
 

@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import { longestWord } from '../lib/headingFit';
 import { articleJsonLd } from '../lib/seo';
 
 interface Props {
@@ -23,7 +24,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
   <main class="article">
     <header class="article__head container">
       <p class="eyebrow"><a href="/blog/">Blog</a> / <span class="num">{fmt(pubDate)}</span></p>
-      <h1 class="display display-2" data-reveal="lines">{title}</h1>
+      <h1 class="display display-2" style={`--longest-word:${longestWord(title)}`} data-reveal="lines">{title}</h1>
       <p class="lede muted" data-reveal="fade">{description}</p>
       {tags.length > 0 && (
         <ul class="article__tags">{tags.map((t) => <li class="tag">{t}</li>)}</ul>

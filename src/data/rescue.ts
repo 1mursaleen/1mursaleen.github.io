@@ -1,10 +1,11 @@
 import type { Faq } from './types';
 
-/** The app rescue service: the landing page and the agent-facing files both read from here. */
+/** The VibeCode Rescue service: the landing page and the agent-facing files both read from here. */
 export const rescue = {
   path: '/vibecode-app-rescue/',
-  name: 'VibeCode App Rescue & Production Engineering',
-  shortName: 'AI App Rescue',
+  name: 'VibeCode Rescue',
+  /** Browser tab and search results, where the name alone says too little */
+  pageTitle: 'VibeCode Rescue for AI-built apps',
   description:
     'Vibe coding rescue by a senior engineer: technical assessment, repair, MVP production readiness and ongoing maintenance for apps built with AI tools.',
   lede:

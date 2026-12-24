@@ -66,7 +66,6 @@ export function rescueJsonLd() {
       '@context': 'https://schema.org',
       '@type': 'Service',
       name: rescue.name,
-      alternateName: rescue.shortName,
       serviceType: 'Vibe coding rescue and production engineering',
       description: rescue.description,
       url,

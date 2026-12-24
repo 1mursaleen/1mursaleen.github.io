@@ -51,7 +51,7 @@ export const services: Service[] = [
   {
     id: 'ai-app-rescue',
     tier: '04',
-    title: rescue.shortName,
+    title: rescue.name,
     tagline: 'You built it with AI. I make it production-ready.',
     body:
       'For apps built with AI tools that are breaking in production, struggling to scale, or almost ready to launch. It starts with a technical assessment and a prioritized plan. From there I can repair it, strengthen or rebuild the foundation, and keep it maintained.',

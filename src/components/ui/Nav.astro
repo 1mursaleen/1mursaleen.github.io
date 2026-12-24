@@ -5,7 +5,7 @@ const path = Astro.url.pathname;
 // Keep /ai/ in the address bar when the homepage is opened there.
 const home = path === '/ai/' ? '/ai/' : '/';
 const links = [
-  { href: rescue.path, label: rescue.shortName },
+  { href: rescue.path, label: rescue.name },
   { href: '/work/', label: 'Case Studies' },
   { href: '/services/', label: 'Services' },
   { href: '/blog/', label: 'Blog' },
@@ -90,7 +90,7 @@ const links = [
   .site-nav__role {
     display: none;
   }
-  @media (min-width: 1280px) {
+  @media (min-width: 1360px) {
     .site-nav__role {
       display: inline;
       white-space: nowrap;
@@ -101,7 +101,7 @@ const links = [
     display: none;
     gap: var(--space-m);
   }
-  @media (min-width: 920px) {
+  @media (min-width: 980px) {
     .site-nav__links {
       display: flex;
     }
@@ -150,7 +150,7 @@ const links = [
   .site-nav__panel-link.is-active {
     text-decoration-line: underline;
   }
-  @media (max-width: 919.98px) {
+  @media (max-width: 979.98px) {
     .site-nav__inner {
       gap: var(--space-2xs);
     }
@@ -165,7 +165,7 @@ const links = [
       display: none;
     }
   }
-  @media (min-width: 920px) {
+  @media (min-width: 980px) {
     .site-nav__menu {
       display: none;
     }

@@ -2,7 +2,7 @@
   "name": "M. Mursaleen",
   "description": "Engineering leader who ships with agents. Ten years of software where failure isn't an option: asset platforms inside Saudi Arabia's National Health Command Center (NHCC), the operations dashboard for Eutelsat's satellite ground estate, hospital-system modules for Germany's largest clinics. Directs ~80 engineers through team leads; senior in both PHP/Laravel and Node.js/TypeScript; runs the full software lifecycle agentically, from product requirement document (PRD) to delivery.",
   "url": "https://1mursaleen.github.io",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "provider": {
     "organization": "M. Mursaleen",
     "url": "https://1mursaleen.github.io"
@@ -51,7 +51,7 @@
     {
       "id": "app-rescue",
       "name": "Request an app assessment",
-      "description": "VibeCode App Rescue & Production Engineering: assessment, repair, production readiness and maintenance for apps built with AI tools. Email the AppRescueEnquiry answers (schema in /openapi.json) to mursaleen.1r@gmail.com.",
+      "description": "VibeCode Rescue: assessment, repair, production readiness and maintenance for apps built with AI tools. Email the AppRescueEnquiry answers (schema in /openapi.json) to mursaleen.1r@gmail.com.",
       "tags": [
         "services",
         "vibe-coding-rescue",

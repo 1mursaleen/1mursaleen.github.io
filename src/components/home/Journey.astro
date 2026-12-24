@@ -50,24 +50,26 @@ const maxTeam = 80;
                 {era.caseStudySlugs.map((slug) => {
                   const cs = getCaseStudy(slug)!;
                   return (
-                    <li class="work__card card card--interactive" data-tilt>
+                    <li>
                       <a href={`/work/${cs.slug}/`} class="work__link">
-                        <div class="work__top">
-                          <span class="mono-sm">{cs.client} · {cs.domain}</span>
-                          <span class="mono-sm">{cs.period}</span>
+                        <div class="work__card card card--interactive" data-tilt>
+                          <div class="work__top">
+                            <span class="mono-sm">{cs.client} · {cs.domain}</span>
+                            <span class="mono-sm">{cs.period}</span>
+                          </div>
+                          <h4 class="display display-5 work__title">{cs.title}</h4>
+                          <p class="work__summary">{cs.summary}</p>
+                          <ul class="work__numbers">
+                            {cs.numbers.slice(0, 3).map((n) => (
+                              <li><b class="num">{n.value}</b><span class="mono-sm">{n.label}</span></li>
+                            ))}
+                          </ul>
+                          <div class="work__foot">
+                            <span class="mono-sm">{cs.teamSize}</span>
+                            <span class="link-arrow">Read the case study <span class="arrow">→</span></span>
+                          </div>
+                          <p class="mono-sm work__sources">Figures: {cs.sources.map((l) => l.label).join(' · ')}</p>
                         </div>
-                        <h4 class="display display-5 work__title">{cs.title}</h4>
-                        <p class="work__summary">{cs.summary}</p>
-                        <ul class="work__numbers">
-                          {cs.numbers.slice(0, 3).map((n) => (
-                            <li><b class="num">{n.value}</b><span class="mono-sm">{n.label}</span></li>
-                          ))}
-                        </ul>
-                        <div class="work__foot">
-                          <span class="mono-sm">{cs.teamSize}</span>
-                          <span class="link-arrow">Read the case study <span class="arrow">→</span></span>
-                        </div>
-                        <p class="mono-sm work__sources">Figures: {cs.sources.map((l) => l.label).join(' · ')}</p>
                       </a>
                     </li>
                   );
@@ -257,13 +259,13 @@ const maxTeam = 80;
     gap: var(--space-m);
     margin-top: var(--space-m);
   }
-  .work__card {
-    padding: 0;
-  }
   .work__link {
+    display: block;
+    height: 100%;
+  }
+  .work__card {
     display: grid;
     gap: var(--space-s);
-    padding: var(--space-l);
     height: 100%;
     align-content: start;
   }

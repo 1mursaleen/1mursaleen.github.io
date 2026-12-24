@@ -77,6 +77,15 @@ button {
   background: none;
   border: 0;
   padding: 0;
+}
+
+/* Everything clickable shows the pointer, including whatever is nested inside it */
+a[href],
+button:not(:disabled),
+summary,
+label[for],
+select:not(:disabled),
+[role='button'] {
   cursor: pointer;
 }
 

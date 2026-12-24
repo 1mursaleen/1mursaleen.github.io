@@ -113,21 +113,26 @@ export function initDraw() {
   });
 }
 
-/** data-tilt: subtle 3D tilt following the pointer (desktop only). */
+/**
+ * data-tilt: subtle 3D tilt following the pointer (desktop only). The parent takes the
+ * pointer events and stays flat, so a tilted edge never slips out from under the mouse.
+ */
 export function initTilt(tier: MotionTier) {
   if (tier !== 'full') return;
   document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((card) => {
+    const area = card.parentElement;
+    if (!area) return;
     const qx = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3' });
     const qy = gsap.quickTo(card, 'rotationY', { duration: 0.6, ease: 'power3' });
     gsap.set(card, { transformPerspective: 900 });
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
+    area.addEventListener('pointermove', (e) => {
+      const r = area.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - 0.5;
       const py = (e.clientY - r.top) / r.height - 0.5;
       qx(-py * 6);
       qy(px * 6);
     });
-    card.addEventListener('pointerleave', () => {
+    area.addEventListener('pointerleave', () => {
       qx(0);
       qy(0);
     });

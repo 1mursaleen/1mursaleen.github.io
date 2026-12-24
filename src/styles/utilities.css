@@ -69,14 +69,13 @@
   transition:
     background var(--dur-1) var(--ease-out),
     color var(--dur-1) var(--ease-out),
-    border-color var(--dur-1) var(--ease-out),
-    transform var(--dur-1) var(--ease-out);
+    border-color var(--dur-1) var(--ease-out);
 }
+/* No movement on hover: lifting the button pulls its edge out from under the mouse */
 .btn:hover {
   border-color: var(--fg);
   background: var(--fg);
   color: var(--bg-0);
-  transform: translateY(-2px);
 }
 .btn--accent {
   background: var(--accent);
@@ -130,7 +129,7 @@
   transition: border-color var(--dur-1) var(--ease-out), transform var(--dur-2) var(--ease-out), background var(--dur-1);
   transform-style: preserve-3d;
 }
-.card--interactive:hover {
+a:hover > .card--interactive {
   border-color: var(--ink);
   background: var(--bg-2);
 }

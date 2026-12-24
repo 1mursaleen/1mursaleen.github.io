@@ -11,6 +11,10 @@ abbr[data-tip] {
   border-radius: 2px;
   outline-offset: 2px;
 }
+/* Inside a link or button the click wins: keep its pointer instead of the help cursor */
+:is(a[href], button, summary) abbr[data-tip] {
+  cursor: inherit;
+}
 abbr[data-tip]::before,
 abbr[data-tip]::after {
   position: absolute;

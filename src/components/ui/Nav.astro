@@ -4,13 +4,12 @@ const path = Astro.url.pathname;
 // Keep /ai/ in the address bar when the homepage is opened there.
 const home = path === '/ai/' ? '/ai/' : '/';
 const links = [
-  { href: `${home}#top`, label: 'Intro' },
-  { href: `${home}#deliver`, label: 'Delivery' },
-  { href: `${home}#work`, label: 'Work' },
-  { href: `${home}#volunteering`, label: 'Volunteering' },
+  { href: '/work/', label: 'All case studies' },
+  { href: '/sources/', label: 'Sources' },
+  { href: '/services/', label: 'Services' },
   { href: '/blog/', label: 'Blog' },
   { href: '/books/', label: 'Books' },
-];
+].map((l) => ({ ...l, active: path.startsWith(l.href), current: path === l.href ? ('page' as const) : undefined }));
 ---
 
 <nav class="site-nav" aria-label="Primary">
@@ -22,12 +21,35 @@ const links = [
     </a>
     <ul class="site-nav__links">
       {links.map((l) => (
-        <li><a href={l.href} class:list={['site-nav__link', { 'is-active': path.startsWith(l.href.replace('/#', '/x')) }]}>{l.label}</a></li>
+        <li><a href={l.href} aria-current={l.current} class:list={['site-nav__link', { 'is-active': l.active }]}>{l.label}</a></li>
       ))}
     </ul>
     <a href={`mailto:${profile.email}`} class="btn btn--accent site-nav__cta">Hire <span class="arrow">→</span></a>
+    <!-- Small screens: the same links behind a menu button; works without JavaScript -->
+    <details class="site-nav__menu" data-nav-menu>
+      <summary class="btn site-nav__toggle">Menu</summary>
+      <ul class="site-nav__panel">
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={l.current} class:list={['site-nav__panel-link', { 'is-active': l.active }]}>{l.label}</a></li>
+        ))}
+      </ul>
+    </details>
   </div>
 </nav>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-nav-menu]');
+  if (menu) {
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target as Node)) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+  }
+</script>
 
 <style>
   .site-nav {
@@ -43,7 +65,7 @@ const links = [
     display: flex;
     align-items: center;
     gap: var(--space-l);
-    min-height: 64px;
+    min-height: var(--nav-h);
   }
   .site-nav__brand {
     display: flex;
@@ -62,6 +84,7 @@ const links = [
     font-weight: var(--w-bold);
     text-transform: uppercase;
     letter-spacing: -0.02em;
+    white-space: nowrap;
   }
   .site-nav__role {
     display: none;
@@ -76,12 +99,13 @@ const links = [
     display: none;
     gap: var(--space-m);
   }
-  @media (min-width: 820px) {
+  @media (min-width: 920px) {
     .site-nav__links {
       display: flex;
     }
   }
   .site-nav__link {
+    white-space: nowrap;
     color: var(--fg);
     font-size: var(--step-0);
     text-decoration: underline;
@@ -94,7 +118,54 @@ const links = [
   .site-nav__link.is-active {
     text-decoration-color: var(--fg);
   }
-  .site-nav__cta {
+  .site-nav__cta,
+  .site-nav__toggle {
     padding: 0.6em 1.1em;
+  }
+  .site-nav__toggle {
+    list-style: none;
+    cursor: pointer;
+  }
+  .site-nav__toggle::-webkit-details-marker {
+    display: none;
+  }
+  .site-nav__panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: var(--space-2xs) var(--gutter) var(--space-s);
+    background: var(--bg-0);
+    border-block: 1px solid var(--line);
+  }
+  .site-nav__panel-link {
+    display: block;
+    padding-block: var(--space-2xs);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.16em;
+  }
+  .site-nav__panel-link:hover,
+  .site-nav__panel-link.is-active {
+    text-decoration-line: underline;
+  }
+  @media (max-width: 919.98px) {
+    .site-nav__inner {
+      gap: var(--space-2xs);
+    }
+  }
+  @media (max-width: 379.98px) {
+    .site-nav__cta,
+    .site-nav__toggle {
+      padding-inline: 0.8em;
+      font-size: var(--step--1);
+    }
+    .site-nav__cta .arrow {
+      display: none;
+    }
+  }
+  @media (min-width: 920px) {
+    .site-nav__menu {
+      display: none;
+    }
   }
 </style>

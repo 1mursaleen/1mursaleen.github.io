@@ -17,15 +17,20 @@ abbr[data-tip]::after {
   left: 50%;
   bottom: calc(100% + 8px);
   z-index: var(--z-tip, 60);
-  opacity: 0;
+  /* Not laid out until shown: a hidden bubble near the edge would widen the page,
+     and on phones that lets the sticky bars drift. */
+  display: none;
   pointer-events: none;
-  transition:
-    opacity 180ms var(--ease-out),
-    transform 220ms var(--ease-out);
+}
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
 }
 abbr[data-tip]::before {
   content: attr(data-tip);
-  transform: translate(calc(-50% + var(--tip-shift, 0px)), 4px);
+  transform: translateX(calc(-50% + var(--tip-shift, 0px)));
   width: max-content;
   max-width: min(30ch, 78vw);
   padding: 0.55em 0.8em;
@@ -48,22 +53,14 @@ abbr[data-tip]::after {
   bottom: calc(100% + 2px);
   border: 6px solid transparent;
   border-top-color: var(--ink);
-  transform: translate(-50%, 4px);
+  transform: translateX(-50%);
 }
 abbr[data-tip]:hover::before,
 abbr[data-tip]:hover::after,
 abbr[data-tip]:focus-visible::before,
 abbr[data-tip]:focus-visible::after {
-  opacity: 1;
-  transition-delay: 60ms;
-}
-abbr[data-tip]:hover::before,
-abbr[data-tip]:focus-visible::before {
-  transform: translate(calc(-50% + var(--tip-shift, 0px)), 0);
-}
-abbr[data-tip]:hover::after,
-abbr[data-tip]:focus-visible::after {
-  transform: translate(-50%, 0);
+  display: block;
+  animation: tip-in 200ms 60ms var(--ease-out) backwards;
 }
 /* Below the word when there is no room above */
 abbr[data-tip][data-tip-below]::before {
@@ -94,5 +91,5 @@ abbr[data-tip][data-tip-below]::after {
 }
 html[data-motion-tier='static'] abbr[data-tip]::before,
 html[data-motion-tier='static'] abbr[data-tip]::after {
-  transition: none;
+  animation: none !important;
 }

@@ -8,6 +8,11 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   background: var(--bg-0);
+  /* Anchored sections stop below the sticky bars */
+  scroll-padding-top: calc(var(--nav-h) + 1px);
+}
+html:has([data-section-nav]) {
+  scroll-padding-top: calc(var(--nav-h) + var(--subnav-h) + 1px);
 }
 
 html.lenis,

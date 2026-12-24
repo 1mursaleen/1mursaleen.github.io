@@ -197,7 +197,7 @@ const path = (a: string, b: string) => {
   }
   .proofs__list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: var(--space-l);
   }
   .proofs__card {
@@ -243,7 +243,7 @@ const path = (a: string, b: string) => {
   }
   @media (max-width: 980px) {
     .evidence__body {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   .evidence__row {
@@ -359,7 +359,7 @@ const path = (a: string, b: string) => {
   }
   .dual__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: var(--space-l);
   }
   .dual__col {
@@ -401,7 +401,7 @@ const path = (a: string, b: string) => {
   }
   .offers__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: var(--space-l);
   }
   .offers__card {

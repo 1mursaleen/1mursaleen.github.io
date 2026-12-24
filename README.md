@@ -32,10 +32,11 @@ public/           favicon, robots.txt, .well-known/agent-card.json, textures/lan
 
 - `src/components/home/Journey.astro` + `src/lib/motion/sections/rockSequence.ts`: the pinned stone (under the globe/satellite scene) that turns from ice to bloom to bare rock as the timeline and its nested case-study cards scroll past. The original is a 361-frame Lottie image sequence; the even frames are unpacked to `public/org/rock/NNN.webp` (181 files, 6.5 MB) and drawn on a canvas by scroll progress, loaded coarse-to-fine.
 
-## Satellite scene and section rail
+## Satellite scene and navigation
 
 - `src/lib/gl/scenes/satellites.ts` (orbit chapter and the Eutelsat case study): a modeled spacecraft (gold bus, gridded solar wings, parabolic dish, mast) in an inclined orbit around a land-dotted Earth, holding a signal beam on the Paris ground station while in view, with two small companions, the OneWeb-style LEO shell and the GEO ring. Camera orbit is steered by scroll progress.
-- `src/components/ui/SectionNav.astro`: fixed left rail on the homepage (≥1100px). CSS-only motion: scroll-driven progress line via `animation-timeline: scroll()`, staggered entrance, swelling dots with a pinging ring on the active section, labels on hover. A small script toggles the active item and flips contrast over dark sections.
+- `src/components/ui/Nav.astro`: the top bar on every page, holding the page links. Below 920px they sit behind a Menu button (`<details>`, no JavaScript needed).
+- `src/components/ui/SectionNav.astro`: thin bar under the top bar, on the homepage only (`/` and `/ai/`), holding the in-page `#` links. A small script marks the current section; the progress line is CSS (`animation-timeline: scroll()`). Bar heights are `--nav-h` and `--subnav-h` in `tokens.css`, which also set where anchored sections stop.
 
 ## Motion tiers
 

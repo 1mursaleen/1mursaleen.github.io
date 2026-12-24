@@ -21,7 +21,9 @@ export function initAbbrTips() {
       if (cx - half < gutter) shift = gutter - (cx - half);
       else if (cx + half > window.innerWidth - gutter) shift = window.innerWidth - gutter - (cx + half);
       el.style.setProperty('--tip-shift', `${Math.round(shift)}px`);
-      el.toggleAttribute('data-tip-below', r.top < 72);
+      // Open below the word when it sits just under the sticky bars.
+      const bars = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      el.toggleAttribute('data-tip-below', r.top < bars + 8);
     };
     el.addEventListener('pointerenter', place);
     el.addEventListener('focus', place);

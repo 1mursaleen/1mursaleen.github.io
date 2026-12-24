@@ -35,7 +35,7 @@ export const GET: APIRoute = () => {
     `- [${rescue.name}](${s}${rescue.path}): ${rescue.description}`,
     `- [Blog](${s}/blog/)`,
     `- [Books](${s}/books/)`,
-    `- [Sources](${s}/sources/)`,
+    `- [Sources](${s}/services/#sources)`,
     '',
     '## Honesty notes',
     '- NHCC: built the asset-management and operations platforms integrated into the National Health Command Center; did not build the NHCC itself.',

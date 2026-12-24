@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import SiteSources from '../components/ui/SiteSources.astro';
 import { services } from '../data/services';
 import { buildMailto } from '../lib/hire';
 const engagementFor = (id: string) => (id === 'leadership' ? 'leadership-role' : id === 'advisory' ? 'advisory' : 'fixed-scope-delivery');
@@ -41,6 +42,7 @@ const engagementFor = (id: string) => (id === 'leadership' ? 'leadership-role' :
       </article>
     ))}
   </section>
+  <SiteSources />
 </Page>
 
 <style>

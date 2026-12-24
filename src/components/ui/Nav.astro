@@ -4,15 +4,13 @@ import { rescue } from '../../data/rescue';
 const path = Astro.url.pathname;
 // Keep /ai/ in the address bar when the homepage is opened there.
 const home = path === '/ai/' ? '/ai/' : '/';
-// The app rescue page belongs to Services.
-const section = path === rescue.path ? '/services/' : path;
 const links = [
+  { href: rescue.path, label: rescue.shortName },
   { href: '/work/', label: 'Case Studies' },
-  { href: '/sources/', label: 'Sources' },
   { href: '/services/', label: 'Services' },
   { href: '/blog/', label: 'Blog' },
   { href: '/books/', label: 'Books' },
-].map((l) => ({ ...l, active: section.startsWith(l.href), current: path === l.href ? ('page' as const) : undefined }));
+].map((l) => ({ ...l, active: path.startsWith(l.href), current: path === l.href ? ('page' as const) : undefined }));
 ---
 
 <nav class="site-nav" aria-label="Primary">
@@ -92,9 +90,10 @@ const links = [
   .site-nav__role {
     display: none;
   }
-  @media (min-width: 1100px) {
+  @media (min-width: 1280px) {
     .site-nav__role {
       display: inline;
+      white-space: nowrap;
       margin-left: var(--space-xs);
     }
   }

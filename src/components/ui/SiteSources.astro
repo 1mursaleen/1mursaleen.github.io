@@ -1,20 +1,20 @@
 ---
-import Page from '../layouts/Page.astro';
-import { sourceGroups } from '../data/sources';
+import SectionHeader from './SectionHeader.astro';
+import { sourceGroups } from '../../data/sources';
 ---
 
-<Page
-  title="Sources"
-  description="Every claim on this site is traceable: public filings, investor decks, peer-reviewed papers and the organizations’ own sites."
-  eyebrow="Sources"
-  heading="Every claim,<br /><span class='accent'>traceable.</span>"
-  lede="Client-scale figures come from public filings, investor decks, peer-reviewed papers and the organizations’ own sites. They describe the systems and organizations my work was part of, not personal attribution."
->
-  <section class="container section--tight sources">
+<section class="section section--line" id="sources">
+  <div class="container">
+    <SectionHeader
+      n=""
+      label="Sources"
+      title="Every claim, <span class='accent'>traceable.</span>"
+      lede="Client-scale figures come from public filings, investor decks, peer-reviewed papers and the organizations’ own sites. They describe the systems and organizations my work was part of, not personal attribution."
+    />
     <div class="sources__grid">
       {sourceGroups.map((g) => (
         <div class="sources__group">
-          <p class="mono-sm">{g.title}</p>
+          <h3 class="mono-sm">{g.title}</h3>
           <ul>
             {g.links.map((l) => (
               <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>
@@ -23,13 +23,10 @@ import { sourceGroups } from '../data/sources';
         </div>
       ))}
     </div>
-  </section>
-</Page>
+  </div>
+</section>
 
 <style>
-  .sources {
-    padding-bottom: var(--section-pad);
-  }
   .sources__grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -39,6 +36,9 @@ import { sourceGroups } from '../data/sources';
     display: grid;
     gap: var(--space-xs);
     align-content: start;
+  }
+  .sources__group h3 {
+    font-weight: var(--w-regular);
   }
   .sources__group ul {
     display: grid;

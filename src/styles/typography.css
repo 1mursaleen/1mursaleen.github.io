@@ -21,7 +21,7 @@
    0.7em is a little over the average width of an uppercase letter in the display font. */
 .display-2,
 .display-3 {
-  --fit: calc((100vw - 2 * var(--gutter)) / (var(--longest-word, 1) * 0.7));
+  --fit: calc((100vw - var(--gutter) - max(var(--gutter), var(--map-lane))) / (var(--longest-word, 1) * 0.7));
 }
 .display-2 {
   font-size: min(var(--step-6), var(--fit));

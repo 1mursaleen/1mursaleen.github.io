@@ -6,13 +6,15 @@ import GlHost from '../components/gl/GlHost.astro';
 import { caseStudies } from '../data/caseStudies';
 import { places } from '../data/places';
 import { caseStudyJsonLd } from '../lib/seo';
+import type { MapItem } from '../data/pageMap';
 import { longestWord } from '../lib/headingFit';
 import type { CaseStudy } from '../data/types';
 
 interface Props {
   cs: CaseStudy;
+  sections: MapItem[];
 }
-const { cs } = Astro.props;
+const { cs, sections } = Astro.props;
 const sorted = [...caseStudies].sort((a, b) => a.order - b.order);
 const idx = sorted.findIndex((c) => c.slug === cs.slug);
 const prev = sorted[(idx - 1 + sorted.length) % sorted.length];
@@ -20,11 +22,17 @@ const next = sorted[(idx + 1) % sorted.length];
 const url = new URL(Astro.url.pathname, Astro.site).toString();
 const place = places[cs.placeIds[0]];
 const titleHtml = cs.title.replace(cs.accentWord, `<span class="accent">${cs.accentWord}</span>`);
+const map: MapItem[] = [
+  { id: 'top', label: 'Intro' },
+  { id: 'numbers', label: 'Numbers' },
+  ...sections,
+  { id: 'more', label: 'More cases' },
+];
 ---
 
-<Base title={cs.title} description={cs.summary} ogType="article" jsonLd={caseStudyJsonLd(cs, url)}>
+<Base title={cs.title} description={cs.summary} ogType="article" jsonLd={caseStudyJsonLd(cs, url)} sections={map}>
   <main class="cs">
-    <header class="cs__hero">
+    <header class="cs__hero" id="top">
       <div class="container cs__hero-grid">
         <div class="cs__hero-copy">
           <p class="eyebrow"><a href="/work/">Case study</a> <span class="num">0{cs.order}</span> / {cs.domain}</p>
@@ -47,7 +55,7 @@ const titleHtml = cs.title.replace(cs.accentWord, `<span class="accent">${cs.acc
       </div>
     </header>
 
-    <section class="section--tight section--line">
+    <section class="section--tight section--line" id="numbers">
       <div class="container cs__numbers">
         {cs.numbers.map((n) => (
           <div class="cs__num" data-reveal="fade">
@@ -90,7 +98,7 @@ const titleHtml = cs.title.replace(cs.accentWord, `<span class="accent">${cs.acc
       </div>
     </section>
 
-    <nav class="section--tight section--line cs__nav" aria-label="Other case studies">
+    <nav class="section--tight section--line cs__nav" id="more" aria-label="Other case studies">
       <div class="container cs__nav-grid">
         <a href={`/work/${prev.slug}/`} class="cs__nav-link">
           <span class="mono-sm">← Previous</span>

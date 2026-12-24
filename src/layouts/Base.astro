@@ -6,7 +6,9 @@ import '../styles/typography.css';
 import '../styles/utilities.css';
 import '../styles/abbr.css';
 import Nav from '../components/ui/Nav.astro';
+import SectionMap from '../components/ui/SectionMap.astro';
 import Footer from '../components/ui/Footer.astro';
+import type { MapItem } from '../data/pageMap';
 import { profile } from '../data/profile';
 import { personJsonLd } from '../lib/seo';
 
@@ -16,6 +18,8 @@ interface Props {
   ogType?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noNav?: boolean;
+  /** Stops on the left-edge section map. Leave out on a page with no sections. */
+  sections?: MapItem[];
 }
 
 const {
@@ -23,6 +27,7 @@ const {
   description = profile.oneLiner,
   ogType = 'website',
   jsonLd,
+  sections = [],
 } = Astro.props;
 
 const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — ${profile.positioning}`;
@@ -87,6 +92,7 @@ const ld = jsonLd ?? personJsonLd();
   <body>
     <canvas id="gl" aria-hidden="true"></canvas>
     <Nav />
+    {sections.length > 1 && <SectionMap items={sections} />}
     <slot />
     <Footer />
     <script>

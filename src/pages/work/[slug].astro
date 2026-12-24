@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import CaseStudy from '../../layouts/CaseStudy.astro';
+import { mapFromHeadings } from '../../data/pageMap';
 import { caseStudies, getCaseStudy } from '../../data/caseStudies';
 
 export async function getStaticPaths() {
@@ -15,9 +16,9 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const cs = getCaseStudy(Astro.params.slug!)!;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 ---
 
-<CaseStudy cs={cs}>
+<CaseStudy cs={cs} sections={mapFromHeadings(headings)}>
   <Content />
 </CaseStudy>

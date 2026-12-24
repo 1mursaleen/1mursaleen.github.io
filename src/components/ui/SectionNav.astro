@@ -5,13 +5,7 @@
  * The progress line is pure CSS (animation-timeline: scroll()); JS only marks the
  * current section.
  */
-const items = [
-  { id: 'top', label: 'Intro' },
-  { id: 'deliver', label: 'Delivery' },
-  { id: 'work', label: 'Work' },
-  { id: 'volunteering', label: 'Volunteering' },
-  { id: 'contact', label: 'Contact' },
-];
+import { homeSections as items } from '../../data/pageMap';
 ---
 
 <nav class="subnav" aria-label="On this page" data-section-nav>
@@ -91,22 +85,7 @@ const items = [
 </style>
 
 <script>
+  import { spySections } from '../../lib/sectionSpy';
   const nav = document.querySelector<HTMLElement>('[data-section-nav]');
-  if (nav) {
-    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('.subnav__link'));
-    const targets = links.map((l) => document.getElementById(l.dataset.target!)).filter((t) => t !== null);
-    const pick = () => {
-      const mid = window.innerHeight * 0.45;
-      const current = targets.findLast((t) => t.getBoundingClientRect().top <= mid);
-      if (!current) return;
-      for (const l of links) {
-        const on = l.dataset.target === current.id;
-        l.classList.toggle('is-active', on);
-        if (on) l.setAttribute('aria-current', 'location');
-        else l.removeAttribute('aria-current');
-      }
-    };
-    window.addEventListener('scroll', pick, { passive: true });
-    pick();
-  }
+  if (nav) spySections(nav);
 </script>

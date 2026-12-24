@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Marquee from '../components/ui/Marquee.astro';
 import SectionNav from '../components/ui/SectionNav.astro';
+import { homeSections } from '../data/pageMap';
 import Hero from '../components/home/Hero.astro';
 import Drop from '../components/home/Drop.astro';
 import IntroFacts from '../components/home/IntroFacts.astro';
@@ -15,7 +16,7 @@ import Writing from '../components/home/Writing.astro';
 import Reading from '../components/home/Reading.astro';
 ---
 
-<Base>
+<Base sections={homeSections}>
   <SectionNav />
   <main>
     <!-- 1 Introduction -->

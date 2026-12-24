@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import type { MapItem } from '../data/pageMap';
 import { longestWord } from '../lib/headingFit';
 interface Props {
   title: string;
@@ -8,13 +9,15 @@ interface Props {
   heading: string;
   lede?: string;
   jsonLd?: Record<string, unknown>[];
+  /** Section map stops after the intro */
+  sections: MapItem[];
 }
-const { title, description, eyebrow, heading, lede, jsonLd } = Astro.props;
+const { title, description, eyebrow, heading, lede, jsonLd, sections } = Astro.props;
 ---
 
-<Base title={title} description={description} jsonLd={jsonLd}>
+<Base title={title} description={description} jsonLd={jsonLd} sections={[{ id: 'top', label: 'Intro' }, ...sections]}>
   <main>
-    <header class="page__head container">
+    <header class="page__head container" id="top">
       <p class="eyebrow">{eyebrow}</p>
       <h1 class="display display-2" style={`--longest-word:${longestWord(heading)}`} data-reveal="lines" set:html={heading} />
       {lede && <p class="lede muted" data-reveal="fade">{lede}</p>}

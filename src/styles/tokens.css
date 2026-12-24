@@ -64,6 +64,8 @@
   --gutter: clamp(1rem, 4vw, 4rem);
   --nav-h: 64px;
   --subnav-h: 38px;
+  /* Left lane kept clear for the section map; 0 where the map is hidden */
+  --map-lane: 0px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

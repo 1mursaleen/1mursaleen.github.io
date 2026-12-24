@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import type { MapItem } from '../data/pageMap';
 import { longestWord } from '../lib/headingFit';
 import { articleJsonLd } from '../lib/seo';
 
@@ -9,8 +10,9 @@ interface Props {
   pubDate: Date;
   updatedDate?: Date;
   tags?: string[];
+  sections: MapItem[];
 }
-const { title, description, pubDate, updatedDate, tags = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, tags = [], sections } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).toString();
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
@@ -19,10 +21,11 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
   title={title}
   description={description}
   ogType="article"
+  sections={[{ id: 'top', label: 'Intro' }, ...sections]}
   jsonLd={articleJsonLd({ title, description, url, datePublished: pubDate.toISOString(), dateModified: updatedDate?.toISOString() })}
 >
   <main class="article">
-    <header class="article__head container">
+    <header class="article__head container" id="top">
       <p class="eyebrow"><a href="/blog/">Blog</a> / <span class="num">{fmt(pubDate)}</span></p>
       <h1 class="display display-2" style={`--longest-word:${longestWord(title)}`} data-reveal="lines">{title}</h1>
       <p class="lede muted" data-reveal="fade">{description}</p>
@@ -37,6 +40,9 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
 </Base>
 
 <style>
+  .article {
+    --container-w: 960px;
+  }
   .article__head {
     padding-block: clamp(3rem, 7vw, 7rem) var(--space-2xl);
     display: grid;

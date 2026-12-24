@@ -6,6 +6,7 @@ import GlHost from '../components/gl/GlHost.astro';
 import { caseStudies } from '../data/caseStudies';
 import { places } from '../data/places';
 import { caseStudyJsonLd } from '../lib/seo';
+import { longestWord } from '../lib/headingFit';
 import type { CaseStudy } from '../data/types';
 
 interface Props {
@@ -27,7 +28,7 @@ const titleHtml = cs.title.replace(cs.accentWord, `<span class="accent">${cs.acc
       <div class="container cs__hero-grid">
         <div class="cs__hero-copy">
           <p class="eyebrow"><a href="/work/">Case study</a> <span class="num">0{cs.order}</span> / {cs.domain}</p>
-          <h1 class="display display-3 cs__title" data-reveal="lines" set:html={titleHtml} />
+          <h1 class="display display-3 cs__title" style={`--longest-word:${longestWord(titleHtml)}`} data-reveal="lines" set:html={titleHtml} />
           <p class="lede" data-reveal="fade">{cs.summary}</p>
           <dl class="cs__facts" data-reveal="fade">
             <div><dt class="mono-sm">Client</dt><dd>{cs.client}</dd></div>

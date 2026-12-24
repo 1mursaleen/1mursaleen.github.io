@@ -17,11 +17,17 @@
   line-height: 0.85;
   letter-spacing: -0.03em;
 }
+/* --longest-word (src/lib/headingFit.ts) caps the size so that word fits the screen.
+   0.7em is a little over the average width of an uppercase letter in the display font. */
+.display-2,
+.display-3 {
+  --fit: calc((100vw - 2 * var(--gutter)) / (var(--longest-word, 1) * 0.7));
+}
 .display-2 {
-  font-size: var(--step-6);
+  font-size: min(var(--step-6), var(--fit));
 }
 .display-3 {
-  font-size: var(--step-5);
+  font-size: min(var(--step-5), var(--fit));
 }
 .display-4 {
   font-size: var(--step-4);

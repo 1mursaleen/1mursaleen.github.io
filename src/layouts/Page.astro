@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import { longestWord } from '../lib/headingFit';
 interface Props {
   title: string;
   description: string;
@@ -14,7 +15,7 @@ const { title, description, eyebrow, heading, lede } = Astro.props;
   <main>
     <header class="page__head container">
       <p class="eyebrow">{eyebrow}</p>
-      <h1 class="display display-2" data-reveal="lines" set:html={heading} />
+      <h1 class="display display-2" style={`--longest-word:${longestWord(heading)}`} data-reveal="lines" set:html={heading} />
       {lede && <p class="lede muted" data-reveal="fade">{lede}</p>}
     </header>
     <slot />

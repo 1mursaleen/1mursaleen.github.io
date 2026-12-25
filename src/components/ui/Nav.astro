@@ -1,6 +1,10 @@
 ---
 import { profile } from '../../data/profile';
 import { rescue } from '../../data/rescue';
+interface Props {
+  role?: string;
+}
+const { role = profile.positioningShort } = Astro.props;
 const path = Astro.url.pathname;
 // Keep /ai/ in the address bar when the homepage is opened there.
 const home = path === '/ai/' ? '/ai/' : '/';
@@ -18,7 +22,7 @@ const links = [
     <a href={home} class="site-nav__brand" aria-label={`${profile.name}, home`}>
       <span class="site-nav__mark" aria-hidden="true"></span>
       <span class="site-nav__name">{profile.name}</span>
-      <span class="site-nav__role mono-sm">{profile.positioningShort}</span>
+      <span class:list={['site-nav__role mono-sm', { 'site-nav__role--long': role.length > 40 }]}>{role}</span>
     </a>
     <ul class="site-nav__links">
       {links.map((l) => (
@@ -95,6 +99,15 @@ const links = [
       display: inline;
       white-space: nowrap;
       margin-left: var(--space-xs);
+    }
+    /* A long title takes two short lines instead of pushing the links off screen */
+    .site-nav__role--long {
+      width: 14.5rem;
+      white-space: normal;
+      text-wrap: balance;
+      font-size: 0.69rem;
+      letter-spacing: 0;
+      line-height: 1.3;
     }
   }
   .site-nav__links {

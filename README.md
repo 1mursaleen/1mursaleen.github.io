@@ -55,7 +55,7 @@ The homepage is also served at `/ai/` (GitHub Pages redirects `/ai` there), so a
 
 ## The /demo address
 
-`/demo/` is the reorganized homepage on trial (`src/pages/demo.astro`, `src/components/demo/`). It keeps every piece of the current homepage. It is `noindex` and left out of the sitemap. When it is approved, move those components over their counterparts in `src/components/home/`, make `demoSections` the `homeSections`, point the stack link in `src/data/rescue.ts` at `/#stacks`, and delete the demo.
+`/demo/` is the reorganized homepage on trial (`src/pages/demo.astro`, `src/components/demo/`). It keeps every piece of the current homepage. It is `noindex` and left out of the sitemap. When it is approved, move those components over their counterparts in `src/components/home/`, make `demoSections` the `homeSections`, point the stack link in `src/data/rescue.ts` at `/#stacks`, move the values in `src/data/range.ts` (the generalist positioning) into `profile.ts` and `faq.ts`, carry that wording to the services, rescue page, share image and agent files, and delete the demo.
 
 ## Sources
 

@@ -1,5 +1,6 @@
 ---
-/** The dual-stack proof map as one side-by-side table, with the shared platform layer under it. */
+/** Range first (GuruPro, then how each technology was used), then the two deepest stacks side by side. */
+import { gurupro, rangeLevels } from '../../data/range';
 import { stackColumns, platformLayer } from '../../data/stack';
 const rows: { key: keyof (typeof stackColumns)[0]; label: string }[] = [
   { key: 'provenOn', label: 'Proven on' },
@@ -13,14 +14,33 @@ const rows: { key: keyof (typeof stackColumns)[0]; label: string }[] = [
 <section class="section stacks" id="stacks">
   <div class="container">
     <header class="stacks__head">
-      <p class="eyebrow"><span class="num">03</span> / Dual-stack proof map</p>
-      <h2 class="display display-3">Senior in <em>both</em> stacks. Proven in production on each.</h2>
+      <p class="eyebrow"><span class="num">03</span> / Range and depth</p>
+      <h2 class="display display-3">The stack fits <em>the product.</em></h2>
+    </header>
+    <div class="range">
+      <a class="range__proof" href={gurupro.url} target="_blank" rel="noopener">
+        <span class="mono-sm">{gurupro.stack}</span>
+        <span class="display display-4 range__name">{gurupro.name} ↗</span>
+        <span class="range__body">{gurupro.body}</span>
+      </a>
+      <ul class="range__levels">
+        {rangeLevels.map((l) => (
+          <li>
+            <p class="mono-sm">{l.how}</p>
+            <p class="display display-5">{l.what.join(', ')}</p>
+            <p>{l.note}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <header class="stacks__head">
+      <h3 class="display display-4">Senior in <em>both</em> stacks. Proven in production on each.</h3>
       <p class="lede">Most engineers are senior in one ecosystem and conversational in the other. Each column is backed by national or enterprise-scale systems I shipped.</p>
     </header>
     <div class="stacks__table">
       <div class="stacks__row stacks__row--head">
         <span></span>
-        {stackColumns.map((c) => <h3 class="display display-4">{c.title}</h3>)}
+        {stackColumns.map((c) => <h4 class="display display-4">{c.title}</h4>)}
       </div>
       {rows.map((r) => (
         <div class:list={['stacks__row', { 'stacks__row--proof': r.key === 'provenOn' }]}>
@@ -32,7 +52,7 @@ const rows: { key: keyof (typeof stackColumns)[0]; label: string }[] = [
       ))}
     </div>
     <div class="stacks__platform">
-      <p class="eyebrow">Platform layer, both stacks</p>
+      <p class="eyebrow">Platform layer, across stacks</p>
       <dl>
         {Object.entries(platformLayer).map(([k, v]) => (
           <div>
@@ -54,6 +74,51 @@ const rows: { key: keyof (typeof stackColumns)[0]; label: string }[] = [
     display: grid;
     gap: var(--space-m);
     margin-bottom: var(--space-2xl);
+  }
+  .range {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: var(--space-xl);
+    margin-bottom: var(--space-3xl);
+  }
+  .range__proof {
+    display: grid;
+    align-content: space-between;
+    gap: var(--space-l);
+    padding: var(--space-l);
+    background: var(--ink);
+    color: var(--paper);
+    --fg-muted: var(--yellow);
+  }
+  .range__name {
+    white-space: nowrap;
+  }
+  .range__proof .display {
+    color: var(--yellow);
+  }
+  .range__proof:hover .display {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
+  }
+  .range__body {
+    font-size: var(--step-1);
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  .range__levels li {
+    display: grid;
+    gap: var(--space-2xs);
+    padding-block: var(--space-m);
+    border-top: 1px solid var(--line);
+  }
+  .range__levels li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 900px) {
+    .range {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .stacks__row {
     display: grid;

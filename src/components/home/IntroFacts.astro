@@ -3,10 +3,14 @@
 import { profile } from '../../data/profile';
 import { clients } from '../../data/clients';
 import { stackColumns } from '../../data/stack';
+interface Props {
+  stacks?: string;
+}
+const { stacks = stackColumns.map((c) => c.title).join(' · ') } = Astro.props;
 const facts = [
   { k: 'Base', v: `${profile.base} · ${profile.remote}` },
   { k: 'Now', v: profile.currentRole },
-  { k: 'Stacks', v: stackColumns.map((c) => c.title).join(' · ') },
+  { k: 'Stacks', v: stacks },
   { k: 'Since', v: `${profile.yearsSince}, senior within the first year` },
 ];
 ---

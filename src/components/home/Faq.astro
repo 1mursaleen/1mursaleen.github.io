@@ -6,15 +6,18 @@ const faqs = allFaqs.filter((f) => f.audience !== 'agents');
 <section class="section section--line faq" id="faq">
   <div class="container faq__grid">
     <div>
-      <p class="eyebrow"><span class="num">07</span> / FAQ</p>
+      <p class="eyebrow">FAQ</p>
       <h2 class="display display-3">Questions I get <em>asked.</em></h2>
     </div>
     <div class="faq__list">
       {faqs.map((f) => (
-        <div class="faq__item" data-reveal="fade">
-          <h3 class="faq__q">{f.q}</h3>
+        <details class="faq__item" data-reveal="fade">
+          <summary>
+            <span class="faq__q">{f.q}</span>
+            <span class="faq__plus" aria-hidden="true">+</span>
+          </summary>
           <p class="faq__a">{f.a}</p>
-        </div>
+        </details>
       ))}
     </div>
   </div>
@@ -33,23 +36,25 @@ const faqs = allFaqs.filter((f) => f.audience !== 'agents');
     }
   }
   .faq__grid h2 {
-    font-size: var(--step-4);
     margin-top: var(--space-m);
   }
   .faq__list {
     border-top: 1px solid var(--line);
   }
   .faq__item {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: var(--space-s) var(--space-l);
-    padding-block: var(--space-m);
     border-bottom: 1px solid var(--line);
   }
-  @media (max-width: 700px) {
-    .faq__item {
-      grid-template-columns: 1fr;
-    }
+  .faq__item summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-m);
+    align-items: center;
+    padding: var(--space-m) 0;
+    cursor: pointer;
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
   }
   .faq__q {
     font-family: var(--font-display), sans-serif;
@@ -58,7 +63,16 @@ const faqs = allFaqs.filter((f) => f.audience !== 'agents');
     font-size: var(--step-1);
     letter-spacing: -0.02em;
   }
+  .faq__plus {
+    font-size: var(--step-2);
+    color: var(--accent-text);
+    transition: transform var(--dur-1) var(--ease-out);
+  }
+  .faq__item[open] .faq__plus {
+    transform: rotate(45deg);
+  }
   .faq__a {
+    padding-bottom: var(--space-m);
     color: var(--fg);
     max-width: 70ch;
   }

@@ -14,32 +14,23 @@ import { personJsonLd } from '../lib/seo';
 
 interface Props {
   title?: string;
-  /** Role line in the browser tab of a page without its own title */
-  positioning?: string;
-  /** Role line beside the name in the top bar */
-  positioningShort?: string;
   description?: string;
   ogType?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noNav?: boolean;
-  /** Keep the page out of search results */
-  noindex?: boolean;
   /** Stops on the left-edge section map. Leave out on a page with no sections. */
   sections?: MapItem[];
 }
 
 const {
   title,
-  positioning = profile.positioning,
-  positioningShort,
   description = profile.oneLiner,
   ogType = 'website',
   jsonLd,
   sections = [],
-  noindex = false,
 } = Astro.props;
 
-const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — ${positioning}`;
+const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — ${profile.positioning}`;
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 // /ai/ is the homepage at a second address: search engines get the root, shared links keep /ai/.
 const canonical = Astro.url.pathname === '/ai/' ? new URL('/', Astro.site) : pageUrl;
@@ -56,7 +47,6 @@ const ld = jsonLd ?? personJsonLd();
     <meta name="author" content={profile.name} />
     <meta name="theme-color" content="#f7f7f7" />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -101,7 +91,7 @@ const ld = jsonLd ?? personJsonLd();
   </head>
   <body>
     <canvas id="gl" aria-hidden="true"></canvas>
-    <Nav role={positioningShort} />
+    <Nav />
     {sections.length > 1 && <SectionMap items={sections} />}
     <slot />
     <Footer />

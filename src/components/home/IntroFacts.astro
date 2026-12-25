@@ -2,15 +2,11 @@
 /** Hero facts (Base / Now / Stacks / Since) and the client credibility strip. */
 import { profile } from '../../data/profile';
 import { clients } from '../../data/clients';
-import { stackColumns } from '../../data/stack';
-interface Props {
-  stacks?: string;
-}
-const { stacks = stackColumns.map((c) => c.title).join(' · ') } = Astro.props;
+import { stackLine } from '../../data/stack';
 const facts = [
   { k: 'Base', v: `${profile.base} · ${profile.remote}` },
   { k: 'Now', v: profile.currentRole },
-  { k: 'Stacks', v: stacks },
+  { k: 'Stacks', v: stackLine },
   { k: 'Since', v: `${profile.yearsSince}, senior within the first year` },
 ];
 ---

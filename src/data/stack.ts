@@ -28,3 +28,23 @@ export const platformLayer = {
   delivery: ['CI/CD', 'Git · GitHub · GitLab', 'Agile', 'Jira', 'Confluence', 'Asana'],
   frontend: ['React', 'Vue', 'Next', 'Nuxt', 'Tailwind', 'Bootstrap', 'MUI'],
 };
+
+/** Range. Keep each technology at the level it was used: built, freelance, or alongside teams. */
+export const stackLine = 'PHP / Laravel · Node.js / TypeScript · Ruby on Rails · Go · Rust, and more with teams';
+
+export const gurupro = {
+  name: 'GuruPro',
+  url: 'https://gurupro.com.au/',
+  stack: 'Ruby on Rails',
+  body: 'Built on Ruby on Rails at enterprise level, without any Rails experience before it.',
+};
+
+export const rangeLevels: { how: string; what: string[]; note: string }[] = [
+  { how: 'Senior depth', what: ['PHP / Laravel', 'Node.js / TypeScript'], note: 'Compared side by side below' },
+  { how: 'Freelance projects', what: ['Go', 'Rust'], note: 'Client work' },
+  {
+    how: 'Alongside teams',
+    what: ['Flutter', 'React Native', 'Python', 'C', 'C#', 'C++'],
+    note: 'Including React Native on the Indigenous Sentinels Network apps, Python on the Saudi health platform and C with the Eutelsat team',
+  },
+];

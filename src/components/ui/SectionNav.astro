@@ -1,15 +1,11 @@
 ---
 /**
- * Thin section bar under the main nav, homepage (and its /demo/ trial) only. Links are bare fragments so
+ * Thin section bar under the main nav, homepage only. Links are bare fragments so
  * they stay on whichever address the homepage was opened at (/ or /ai/).
  * The progress line is pure CSS (animation-timeline: scroll()); JS only marks the
  * current section.
  */
-import { homeSections, type MapItem } from '../../data/pageMap';
-interface Props {
-  items?: MapItem[];
-}
-const { items = homeSections } = Astro.props;
+import { homeSections as items } from '../../data/pageMap';
 ---
 
 <nav class="subnav" aria-label="On this page" data-section-nav>

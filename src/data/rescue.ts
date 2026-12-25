@@ -95,9 +95,9 @@ export const rescueReasons: { title: string; body: string; link: { label: string
     link: { label: 'Read the health platform story', href: '/work/nhcc-apm/' },
   },
   {
-    title: 'Two stacks, both at senior depth',
-    body: 'Laravel/PHP and Node.js/TypeScript, with React, Next, Vue and Nuxt on the front.',
-    link: { label: 'See where each is proven', href: '/#deliver' },
+    title: 'Your stack is not a barrier',
+    body: 'I built an enterprise platform on Ruby on Rails with no prior Rails experience, and I have freelanced on Go and Rust projects. Two stacks at senior depth: Laravel/PHP and Node.js/TypeScript, with React, Next, Vue and Nuxt on the front.',
+    link: { label: 'See where each is proven', href: '/#stacks' },
   },
   {
     title: 'AI does the building. I do the engineering.',
@@ -117,7 +117,7 @@ export const rescueFaqs: Pick<Faq, 'q' | 'a'>[] = [
   },
   {
     q: 'Which tools and technologies do you work with?',
-    a: 'It does not matter which AI tool wrote the code. My deepest experience is in Laravel/PHP and Node.js/TypeScript, with React, Next, Vue and Nuxt. If yours is built on something else, name it in the enquiry and I will tell you whether I am the right person for it.',
+    a: 'It does not matter which AI tool wrote the code. My deepest experience is in Laravel/PHP and Node.js/TypeScript, with React, Next, Vue and Nuxt. I have also built an enterprise platform on Ruby on Rails and freelanced on Go and Rust projects. If yours is built on something else, name it in the enquiry and I will tell you whether I am the right person for it.',
   },
   {
     q: 'I’m not technical. Is that a problem?',

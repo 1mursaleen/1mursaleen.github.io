@@ -10,7 +10,7 @@ export const GET: APIRoute = () => {
     info: {
       title: `${profile.name} — portfolio resources`,
       version: '1.0.0',
-      summary: 'Static, machine-readable profile of an engineering leader.',
+      summary: 'Static, machine-readable profile of an engineering and digital transformation leader.',
       description:
         'All resources are static GET files published by an Astro site on GitHub Pages. There is no server; hiring is initiated out-of-band by email using the HireBrief schema. See /AGENTS.md.',
       contact: { name: profile.name, email: profile.email, url: profile.site },

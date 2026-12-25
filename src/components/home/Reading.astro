@@ -16,17 +16,49 @@ import { booksRead, booksFraming } from '../../data/books';
 </section>
 
 <style>
-  .reading {
-    padding-block: var(--space-2xl);
-  }
   .reading__col {
     display: grid;
     gap: var(--space-m);
     justify-items: start;
   }
   .reading__books {
+    width: 100%;
     display: grid;
-    gap: var(--space-2xs);
-    font-size: var(--step--1);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: end;
+    border-bottom: 6px solid var(--ink);
+  }
+  .reading__books li {
+    display: grid;
+    align-content: space-between;
+    gap: var(--space-s);
+    min-height: 15rem;
+    padding: var(--space-s);
+    background: var(--spine);
+    color: var(--spine-fg, var(--ink));
+  }
+  .reading__books b {
+    font-family: var(--font-display), sans-serif;
+    font-weight: var(--w-bold);
+    font-style: normal;
+    font-size: var(--step-1);
+    line-height: 1.05;
+  }
+  .reading__books .muted {
+    color: inherit;
+  }
+  .reading__books li:nth-child(6n + 1) { --spine: var(--ink); --spine-fg: var(--paper); }
+  .reading__books li:nth-child(6n + 2) { --spine: var(--peach); min-height: 13rem; }
+  .reading__books li:nth-child(6n + 3) { --spine: var(--yellow); min-height: 17rem; }
+  .reading__books li:nth-child(6n + 4) { --spine: var(--sage); min-height: 14rem; }
+  .reading__books li:nth-child(6n + 5) { --spine: var(--ink-2); --spine-fg: var(--paper); min-height: 12rem; }
+  .reading__books li:nth-child(6n) { --spine: #e3e3da; min-height: 16rem; }
+  @media (max-width: 800px) {
+    .reading__books {
+      grid-template-columns: 1fr;
+    }
+    .reading__books li {
+      min-height: 0 !important;
+    }
   }
 </style>

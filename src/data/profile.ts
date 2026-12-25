@@ -2,17 +2,17 @@ export const profile = {
   name: 'M. Mursaleen',
   firstName: 'Mursaleen',
   handle: '1mursaleen',
-  positioning: 'Engineering Leader / Tech Lead — Laravel & Node.js',
-  positioningShort: 'Engineering Leader · Tech Lead',
-  headline: 'I’m an engineering leader who ships with agents.',
+  positioning: 'Engineering & Digital Transformation Leader / Tech Lead — Generalist Software Developer',
+  positioningShort: 'Engineering & Digital Transformation Leader · Tech Lead',
+  headline: 'I’m an engineering and digital transformation leader who ships with agents.',
   intro: [
     'For ten years I’ve built software where failure isn’t an option — asset platforms inside Saudi Arabia’s National Health Command Center (NHCC) during the pandemic, the operations dashboard for Eutelsat’s satellite ground estate, and hospital-system modules used by some of Germany’s largest clinics. Along the way I grew from leading five engineers in Dubai to directing eighty through their team leads today.',
-    'I’m equally at home in two worlds most engineers pick one of: senior depth in both PHP/Laravel and Node.js/TypeScript. And for the past year I’ve run the entire software lifecycle agentically — from product requirement document (PRD) to development, testing, deployment, and final delivery, with AI agents doing the building and me doing the directing. A one-year roadmap shipped in months. Regulated financial compliance shipped the same way.',
+    'I’m a generalist: I work in the technology the product needs. I built GuruPro on Ruby on Rails at enterprise level without having used Rails before, and I have senior depth in both PHP/Laravel and Node.js/TypeScript. And for the past year I’ve run the entire software lifecycle agentically — from product requirement document (PRD) to development, testing, deployment, and final delivery, with AI agents doing the building and me doing the directing. A one-year roadmap shipped in months. Regulated financial compliance shipped the same way.',
     'If you’re deciding whether I can lead your engineering org or ship your product: everything below is the evidence, and every claim is sourced.',
   ],
   tagline: 'PRD → Delivery → Maintenance. Full lifecycle, agentically.',
   oneLiner:
-    'A second-line engineering leader with a decade across healthcare, satellite ground infrastructure, EdTech, and FinTech — who directs up to 80 engineers through team leads and ships with an AI-orchestrated delivery system.',
+    'A second-line engineering and digital transformation leader, and a generalist software developer, with a decade across healthcare, satellite ground infrastructure, EdTech, and FinTech — who directs up to 80 engineers through team leads and ships with an AI-orchestrated delivery system.',
   email: 'mursaleen.1r@gmail.com',
   phone: '+92-331-3094481',
   github: 'https://www.github.com/1mursaleen',
@@ -31,9 +31,9 @@ export const profile = {
     },
     {
       n: '02',
-      title: 'Dual-stack mastery',
+      title: 'Range, with real depth',
       body:
-        'Genuinely senior in both the Laravel/PHP and the Node.js/TypeScript ecosystems, each proven on national and enterprise-scale production systems. Most engineers are senior in one and conversational in the other.',
+        'I pick up the stack a product needs and deliver in it. GuruPro was my first Ruby on Rails project, and I built it at enterprise level. Genuinely senior in both the Laravel/PHP and the Node.js/TypeScript ecosystems, each proven on national and enterprise-scale production systems. Most engineers are senior in one and conversational in the other.',
     },
     {
       n: '03',
@@ -69,7 +69,7 @@ export const profile = {
     'Available for engineering leadership',
     'Agent-ready · Humans welcome',
     'PRD → Delivery → Maintenance',
-    'Laravel & Node.js at senior depth',
+    'Rails, Laravel, Node.js, Go, Rust: the stack fits the product',
     '80 engineers directed via team leads',
   ],
 } as const;

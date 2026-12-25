@@ -28,7 +28,7 @@ export const GET: APIRoute = () => {
     `- [Discovery card](${s}/.well-known/agent-card.json)`,
     '',
     '## Pages',
-    `- [Home: introduction, how I deliver, work and journey, volunteering, contact](${s}/)`,
+    `- [Home: introduction, work, stacks, AI delivery, writing, services, volunteering, reading, FAQ, contact](${s}/)`,
     `- [All case studies](${s}/work/)`,
     ...[...caseStudies].sort((a, b) => a.order - b.order).map((c) => `- [${c.title}](${s}/work/${c.slug}/): ${c.client}, ${c.period}, ${c.teamSize}`),
     `- [Services](${s}/services/)`,

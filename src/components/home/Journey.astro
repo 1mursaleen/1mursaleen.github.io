@@ -6,23 +6,32 @@
  */
 import SectionHeader from '../ui/SectionHeader.astro';
 import GlHost from '../gl/GlHost.astro';
-import { timeline } from '../../data/timeline';
+import { timeline, timelineChronological } from '../../data/timeline';
 import { profile } from '../../data/profile';
 import { places } from '../../data/places';
 import { getCaseStudy } from '../../data/caseStudies';
 import { secondaryProjects } from '../../data/secondary';
-import { impactThread, threadTitle } from '../../data/impact';
 const maxTeam = 80;
 ---
 
 <section class="section section--line journey" id="work">
   <div class="container">
     <SectionHeader
-      n="03"
+      n="02"
       label="Work and journey"
       title="Where I’ve worked,<br />and <em>what shipped.</em>"
       lede="Four employers, newest first, each with the systems I delivered there. No gaps: Ascend ended December 2022, Tanbits began January 2023, and Eutelsat was a contract engagement alongside Tanbits."
     />
+    <ol class="scale" aria-label="Leadership scale by role">
+      {timelineChronological.map((e) => (
+        <li style={`--h:${Math.max(6, (e.teamSize / maxTeam) * 100)}%`} data-era={e.id}>
+          <span class="scale__col"><span class="display display-4 num">{e.teamSize}</span><span class="scale__bar"></span></span>
+          <span class="mono-sm">{e.period}</span>
+          <b>{e.companyShort}</b>
+          <span class="scale__note">{e.leadershipScale}</span>
+        </li>
+      ))}
+    </ol>
     <div class="journey__layout" data-rock-sequence>
       <ol class="journey__eras">
         {timeline.map((era) => (
@@ -60,7 +69,7 @@ const maxTeam = 80;
                           <h4 class="display display-5 work__title">{cs.title}</h4>
                           <p class="work__summary">{cs.summary}</p>
                           <ul class="work__numbers">
-                            {cs.numbers.slice(0, 3).map((n) => (
+                            {cs.numbers.map((n) => (
                               <li><b class="num">{n.value}</b><span class="mono-sm">{n.label}</span></li>
                             ))}
                           </ul>
@@ -90,7 +99,7 @@ const maxTeam = 80;
         </li>
       </ol>
       <div class="journey__sticky" data-journey-sticky data-era="tanbits">
-        <div class="journey__scenes">
+        <div class="journey__scenes" data-gl-exclusive>
           <GlHost scene="globe" props={{ mode: 'journey' }} aspect="1 / 1" class="journey__scene journey__scene--globe" />
           <GlHost scene="satellites" aspect="1 / 1" class="journey__scene journey__scene--sat" />
         </div>
@@ -114,26 +123,6 @@ const maxTeam = 80;
       </ul>
     </div>
 
-    <div class="impact">
-      <p class="eyebrow">{threadTitle}</p>
-      <div class="impact__thread">
-        <svg class="impact__line" viewBox="0 0 1200 8" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 4 H1200" class="impact__line-path" data-draw />
-        </svg>
-        <ol class="impact__stops">
-          {impactThread.map((s) => (
-            <li class="impact__stop">
-              <span class="impact__dot" aria-hidden="true"></span>
-              <p class="mono-sm">{s.era} · {places[s.placeId].name}</p>
-              <h3 class="display display-5">{s.title}</h3>
-              <p>{s.body}</p>
-              {s.link && <a class="link-arrow" href={s.link.href} target="_blank" rel="noopener">{s.link.label} <span class="arrow">↗</span></a>}
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-
     <p class="mono-sm work__attribution">
       Client-scale figures describe the systems and organizations my work was part of, not personal attribution. Every figure is sourced on its card and on the case-study page.
       <a href="/services/#sources">All sources ↗</a>
@@ -144,8 +133,8 @@ const maxTeam = 80;
 <style>
   .journey__layout {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-2xl);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+    gap: var(--space-xl);
     align-items: start;
   }
   @media (max-width: 980px) {
@@ -208,13 +197,85 @@ const maxTeam = 80;
   }
   .journey__eras {
     display: grid;
-    gap: var(--space-2xl);
+    gap: var(--space-l);
   }
   .journey__era {
     display: grid;
     gap: var(--space-s);
-    padding-top: var(--space-l);
-    border-top: 1px solid var(--line);
+    padding: var(--space-xl) var(--space-l);
+    border-radius: 18px;
+    background: var(--era, var(--bg-1));
+    --bg-1: var(--paper);
+  }
+  .journey__era[data-era='tanbits'] {
+    --era: var(--sage);
+  }
+  .journey__era[data-era='eutelsat'] {
+    --era: var(--ink);
+    --bg-1: #083d2a;
+    --bg-2: #0c4a34;
+    --fg: var(--paper);
+    --fg-muted: #d5e0da;
+    --line: rgba(247, 247, 247, 0.16);
+    --line-strong: rgba(247, 247, 247, 0.32);
+    color: var(--fg);
+  }
+  .journey__era[data-era='eutelsat'] .journey__bar-fill {
+    background: var(--yellow);
+  }
+  .journey__era[data-era='ascend'] {
+    --era: var(--peach);
+  }
+  .journey__era[data-era='mazajnet'] {
+    --era: #e3e3da;
+  }
+  .journey__era--edu {
+    --era: var(--yellow);
+  }
+  @media (max-width: 700px) {
+    .journey__era {
+      padding: var(--space-l) var(--space-s);
+    }
+  }
+  .scale {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-m);
+    margin-bottom: var(--space-3xl);
+  }
+  .scale li {
+    display: grid;
+    grid-template-rows: 13rem auto auto 1fr;
+    gap: var(--space-2xs);
+    position: relative;
+  }
+  .scale__col {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--space-2xs);
+    border-bottom: 2px solid var(--ink);
+  }
+  .scale__bar {
+    height: calc(var(--h) * 0.75);
+    background: var(--ink-2);
+    border-radius: 6px 6px 0 0;
+  }
+  .scale li[data-era='tanbits'] .scale__bar {
+    background: var(--yellow);
+  }
+  .scale__note {
+    line-height: 1.35;
+    font-size: var(--step--1);
+  }
+  @media (max-width: 760px) {
+    .scale {
+      gap: var(--space-2xs);
+    }
+    .scale li {
+      grid-template-rows: 9rem auto auto 1fr;
+      overflow-wrap: anywhere;
+    }
   }
   .journey__meta {
     display: flex;
@@ -259,6 +320,11 @@ const maxTeam = 80;
     gap: var(--space-m);
     margin-top: var(--space-m);
   }
+  @media (min-width: 1200px) {
+    .work__list:has(> :nth-child(2)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
   .work__link {
     display: block;
     height: 100%;
@@ -289,10 +355,20 @@ const maxTeam = 80;
   }
   .work__numbers {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
     gap: var(--space-s);
     padding-top: var(--space-m);
     border-top: 1px solid var(--line);
+  }
+  .work__numbers li:first-child {
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-s);
+  }
+  .work__numbers li:first-child b {
+    font-size: var(--step-5);
+    line-height: 0.85;
   }
   .work__numbers li {
     display: grid;
@@ -307,16 +383,19 @@ const maxTeam = 80;
   }
   .work__foot {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: var(--space-s);
+    gap: var(--space-xs) var(--space-s);
     margin-top: auto;
+  }
+  .work__foot .link-arrow {
+    white-space: nowrap;
   }
   .work__sources {
     color: var(--fg-muted);
   }
-  .work__more,
-  .impact {
+  .work__more {
     margin-top: var(--space-3xl);
     display: grid;
     gap: var(--space-m);
@@ -337,41 +416,6 @@ const maxTeam = 80;
     font-weight: var(--w-bold);
     text-transform: uppercase;
     font-size: var(--step-1);
-  }
-  .impact__thread {
-    position: relative;
-    display: grid;
-    gap: var(--space-l);
-  }
-  .impact__line {
-    width: 100%;
-    height: 8px;
-  }
-  .impact__line-path {
-    stroke: var(--ink-2);
-    stroke-width: 2;
-    fill: none;
-  }
-  .impact__stops {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: var(--space-l);
-  }
-  .impact__stop {
-    display: grid;
-    gap: var(--space-xs);
-    align-content: start;
-    position: relative;
-    padding-top: var(--space-s);
-  }
-  .impact__dot {
-    position: absolute;
-    top: calc(-1 * var(--space-l) - 3px);
-    left: 0;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--ink);
   }
   .work__attribution {
     margin-top: var(--space-2xl);

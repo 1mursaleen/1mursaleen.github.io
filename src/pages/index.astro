@@ -4,6 +4,9 @@ import Marquee from '../components/ui/Marquee.astro';
 import SectionNav from '../components/ui/SectionNav.astro';
 import { homeSections } from '../data/pageMap';
 import Hero from '../components/home/Hero.astro';
+import Glance from '../components/home/Glance.astro';
+import Stacks from '../components/home/Stacks.astro';
+import Offers from '../components/home/Offers.astro';
 import Drop from '../components/home/Drop.astro';
 import IntroFacts from '../components/home/IntroFacts.astro';
 import Orchestrator from '../components/home/Orchestrator.astro';
@@ -19,23 +22,25 @@ import Reading from '../components/home/Reading.astro';
 <Base sections={homeSections}>
   <SectionNav />
   <main>
-    <!-- 1 Introduction -->
+    <!-- 1 Who I am, readable in the first screens -->
     <Hero />
-    <Drop />
+    <Glance />
     <IntroFacts />
     <Marquee />
-    <!-- 2 How I deliver -->
-    <Orchestrator />
-    <!-- 3 Work and journey -->
+    <!-- Proof of each pillar, in the pillars' order -->
     <Journey />
-    <!-- 4 Volunteering -->
-    <Volunteering />
-    <!-- 5 Contact -->
-    <Contact />
-    <!-- Utility tail -->
-    <AgentReady />
-    <Faq />
+    <Stacks />
+    <Orchestrator />
     <Writing />
+    <!-- What to do about it -->
+    <Offers />
+    <!-- The person behind it -->
+    <Volunteering />
     <Reading />
+    <!-- Questions and contact -->
+    <Faq />
+    <Contact />
+    <AgentReady />
+    <Drop />
   </main>
 </Base>

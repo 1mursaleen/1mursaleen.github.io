@@ -3,17 +3,6 @@ import SectionHeader from '../ui/SectionHeader.astro';
 import { aiThesis, principles, toolchain, orchestratorGraph as g } from '../../data/aiSystem';
 import { evidence, evidenceAnswer } from '../../data/evidence';
 import { getCaseStudy } from '../../data/caseStudies';
-import { stackColumns, platformLayer } from '../../data/stack';
-import { services } from '../../data/services';
-import { buildMailto } from '../../lib/hire';
-const rows: { key: keyof (typeof stackColumns)[0]; label: string }[] = [
-  { key: 'provenOn', label: 'Proven on' },
-  { key: 'backend', label: 'Backend' },
-  { key: 'frontend', label: 'Frontend pairing' },
-  { key: 'data', label: 'Data' },
-  { key: 'languages', label: 'Languages' },
-];
-const engagementFor = (id: string) => (id === 'leadership' ? 'leadership-role' : id === 'advisory' ? 'advisory' : 'fixed-scope-delivery');
 const proofs = [
   { cs: getCaseStudy('mortgage-automator')!, tag: 'Speed', line: 'A roughly one-year loan-origination roadmap shipped in a few months.' },
   { cs: getCaseStudy('primexis-aplitec')!, tag: 'Completeness', line: 'Regulated finance automation run agentically through the entire lifecycle by five engineers.' },
@@ -31,7 +20,7 @@ const path = (a: string, b: string) => {
 <section class="section section--line system ink" id="deliver">
   <div class="container">
     <SectionHeader
-      n="02"
+      n="04"
       label="How I deliver"
       title="I don’t “use AI tools.”<br />I run an <span class='accent'>operating model</span> built on them."
       lede={aiThesis}
@@ -92,12 +81,11 @@ const path = (a: string, b: string) => {
       </ul>
     </div>
 
-    <details class="evidence">
-      <summary>
+    <div class="evidence">
+      <header class="evidence__head">
         <span class="display display-5">The evidence, including the counterweights</span>
         <span class="mono-sm">What the studies actually show. Specific figures, never a flat “10×”.</span>
-        <span class="evidence__plus" aria-hidden="true">+</span>
-      </summary>
+      </header>
       <div class="evidence__body">
         <ol class="evidence__list">
           {support.map((e) => (
@@ -106,16 +94,18 @@ const path = (a: string, b: string) => {
               <p>{e.claim}</p>
             </li>
           ))}
+        </ol>
+        <ol class="evidence__list evidence__list--counter">
           {counter.map((e) => (
-            <li class="evidence__row evidence__row--counter">
+            <li class="evidence__row">
               <p class="mono-sm">Counterweight · {e.source}</p>
               <p>{e.claim}</p>
             </li>
           ))}
+          <li><blockquote class="pull-quote">{evidenceAnswer}</blockquote></li>
         </ol>
-        <blockquote class="pull-quote">{evidenceAnswer}</blockquote>
       </div>
-    </details>
+    </div>
 
     <div class="toolchain">
       <p class="eyebrow">The toolchain the system draws on</p>
@@ -126,66 +116,6 @@ const path = (a: string, b: string) => {
       <a class="link-arrow" href="/blog/ai-orchestrated-delivery-system/">Read the full write-up <span class="arrow">↗</span></a>
     </div>
 
-    <div class="dual">
-      <div class="dual__head">
-        <p class="eyebrow">Dual-stack proof map</p>
-        <h3 class="display display-4">Senior in <em>both</em> stacks. Proven in production on each.</h3>
-        <p class="dual__lede">Most engineers are senior in one ecosystem and conversational in the other. Each column is backed by national or enterprise-scale systems I shipped.</p>
-      </div>
-      <div class="dual__grid">
-        {stackColumns.map((col) => (
-          <div class="dual__col card" data-stack={col.id}>
-            <h4 class="display display-5">{col.title}</h4>
-            <dl class="dual__rows">
-              {rows.map((r) => (
-                <div class="dual__row">
-                  <dt class="mono-sm">{r.label}</dt>
-                  <dd>
-                    <ul class="dual__tags">
-                      {(col[r.key] as string[]).map((v) => (
-                        <li class:list={['tag', { 'tag--proof': r.key === 'provenOn' }]}>{v}</li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
-      </div>
-      <div class="dual__platform">
-        <p class="eyebrow">Platform layer, both stacks</p>
-        <dl class="dual__platform-rows">
-          {Object.entries(platformLayer).map(([k, v]) => (
-            <div class="dual__row">
-              <dt class="mono-sm">{k}</dt>
-              <dd class="muted">{v.join(' · ')}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </div>
-
-    <div class="offers">
-      <div class="dual__head">
-        <p class="eyebrow">Ways to work together</p>
-        <h3 class="display display-4">Lead your org. Or ship your <em>module.</em></h3>
-      </div>
-      <ol class="offers__grid">
-        {services.map((s) => (
-          <li class:list={['card offers__card', { 'offers__card--primary': s.primary }]}>
-            <span class="mono num">{s.tier}</span>
-            <h4 class="display display-5">{s.title}</h4>
-            <p class="offers__tagline">{s.tagline}</p>
-            <p>{s.fit}</p>
-            <div class="offers__actions">
-              <a class="link-arrow" href={s.page ?? `/services/#${s.id}`}>View scope <span class="arrow">↗</span></a>
-              <a class="link-arrow" href={s.page ? `${s.page}#assessment` : buildMailto({ engagement: engagementFor(s.id) })}>Enquire <span class="arrow">→</span></a>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
   </div>
 </section>
 
@@ -210,34 +140,15 @@ const path = (a: string, b: string) => {
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
   }
-  .evidence summary {
-    list-style: none;
+  .evidence__head {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.3em var(--space-m);
-    align-items: center;
-    padding: var(--space-m) 0;
-    cursor: pointer;
-  }
-  .evidence summary::-webkit-details-marker {
-    display: none;
-  }
-  .evidence summary .mono-sm {
-    grid-column: 1;
-  }
-  .evidence__plus {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    font-size: var(--step-2);
-    transition: transform var(--dur-1) var(--ease-out);
-  }
-  .evidence[open] .evidence__plus {
-    transform: rotate(45deg);
+    gap: 0.3em;
+    padding-block: var(--space-m);
   }
   .evidence__body {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-2xl);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-xl);
     padding-bottom: var(--space-xl);
     align-items: start;
   }
@@ -249,13 +160,20 @@ const path = (a: string, b: string) => {
   .evidence__row {
     display: grid;
     gap: var(--space-2xs);
-    padding-block: var(--space-m);
-    border-bottom: 1px solid var(--line);
+    padding-block: var(--space-s);
+    border-top: 1px solid var(--line);
   }
-  .evidence__row--counter {
-    background: var(--surface-warm);
-    padding-inline: var(--space-m);
-    margin-inline: calc(-1 * var(--space-m));
+  .evidence__list--counter {
+    background: var(--peach);
+    color: var(--ink);
+    padding: var(--space-l);
+    --fg-muted: #2b423a;
+    --line: rgba(2, 32, 22, 0.22);
+  }
+  .evidence__list--counter .pull-quote {
+    margin: var(--space-m) 0 0;
+    font-size: var(--step-2);
+    line-height: 1.1;
   }
   .orch {
     margin: 0 0 var(--space-3xl);
@@ -316,16 +234,22 @@ const path = (a: string, b: string) => {
   }
   .principles {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-xl) var(--space-l);
     counter-reset: p;
   }
   .principle {
     display: grid;
-    gap: var(--space-xs);
-    padding-top: var(--space-m);
+    grid-template-columns: 3rem minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--space-xs) var(--space-l);
+    padding-block: var(--space-m);
     border-top: 1px solid var(--line);
-    align-content: start;
+  }
+  @media (max-width: 760px) {
+    .principle {
+      grid-template-columns: 2.2rem minmax(0, 1fr);
+    }
+    .principle p {
+      grid-column: 2;
+    }
   }
   .toolchain {
     margin-top: var(--space-3xl);
@@ -340,87 +264,5 @@ const path = (a: string, b: string) => {
   }
   .toolchain__note {
     max-width: 60ch;
-  }
-  .dual,
-  .offers {
-    margin-top: var(--space-3xl);
-    padding-top: var(--space-2xl);
-    border-top: 1px solid var(--line);
-    display: grid;
-    gap: var(--space-xl);
-  }
-  .dual__head {
-    display: grid;
-    gap: var(--space-s);
-    max-width: 70ch;
-  }
-  .dual__lede {
-    color: var(--fg-muted);
-  }
-  .dual__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: var(--space-l);
-  }
-  .dual__col {
-    display: grid;
-    gap: var(--space-l);
-    align-content: start;
-  }
-  .dual__rows,
-  .dual__platform-rows {
-    display: grid;
-    gap: var(--space-m);
-    margin: 0;
-  }
-  .dual__row {
-    display: grid;
-    gap: var(--space-xs);
-  }
-  .dual__row dd {
-    margin: 0;
-  }
-  .dual__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs);
-  }
-  .tag--proof {
-    color: var(--ink);
-    background: var(--paper);
-    border-color: var(--paper);
-  }
-  .dual__platform {
-    padding-top: var(--space-xl);
-    border-top: 1px solid var(--line);
-    display: grid;
-    gap: var(--space-m);
-  }
-  .dual__platform-rows {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  }
-  .offers__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-    gap: var(--space-l);
-  }
-  .offers__card {
-    display: grid;
-    gap: var(--space-m);
-    align-content: start;
-  }
-  .offers__card--primary {
-    border-color: var(--yellow);
-  }
-  .offers__tagline {
-    font-size: var(--step-1);
-    line-height: 1.35;
-    text-wrap: pretty;
-  }
-  .offers__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-m);
-    margin-top: auto;
   }
 </style>

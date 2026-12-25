@@ -42,10 +42,10 @@ const endpoints = [
         <div class="agent__faq">
           <p class="eyebrow">For agents</p>
           {agentFaqs.map((f) => (
-            <details class="agent__faq-item">
-              <summary>{f.q}</summary>
+            <div class="agent__faq-item">
+              <h3>{f.q}</h3>
               <p class="muted">{f.a}</p>
-            </details>
+            </div>
           ))}
         </div>
       </div>
@@ -127,8 +127,7 @@ const endpoints = [
     border-top: 1px solid var(--line);
     padding-block: var(--space-s);
   }
-  .agent__faq-item summary {
-    cursor: pointer;
+  .agent__faq-item h3 {
     font-family: var(--font-display), sans-serif;
     font-weight: var(--w-bold);
     text-transform: uppercase;

@@ -97,7 +97,7 @@ export const rescueReasons: { title: string; body: string; link: { label: string
   {
     title: 'Two stacks, both at senior depth',
     body: 'Laravel/PHP and Node.js/TypeScript, with React, Next, Vue and Nuxt on the front.',
-    link: { label: 'See where each is proven', href: '/#deliver' },
+    link: { label: 'See where each is proven', href: '/#stacks' },
   },
   {
     title: 'AI does the building. I do the engineering.',

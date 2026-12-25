@@ -1,0 +1,106 @@
+---
+/** At a glance: the three pillars in full, each pointing at its proof, then the headline numbers. */
+import { profile } from '../../data/profile';
+import { stats } from '../../data/stats';
+const proof = [
+  { href: '#work', label: 'Work' },
+  { href: '#stacks', label: 'Stacks' },
+  { href: '#deliver', label: 'AI delivery' },
+];
+---
+
+<section class="glance" id="glance" aria-label="At a glance">
+  <ol class="glance__pillars">
+    {profile.pillars.map((p, i) => (
+      <li class={`glance__pillar glance__pillar--${i + 1}`}>
+        <span class="mono num">{p.n}</span>
+        <h2 class="display display-4">{p.title}</h2>
+        <p>{p.body}</p>
+        <a class="link-arrow" href={proof[i].href}>{proof[i].label} <span class="arrow">↓</span></a>
+      </li>
+    ))}
+  </ol>
+  <div class="glance__numbers ink">
+    <ul class="container glance__stats">
+      {stats.map((s) => (
+        <li>
+          <span class="display glance__value num">{s.prefix}{s.display}{s.suffix}</span>
+          <span class="glance__label">{s.label}</span>
+          <span class="mono-sm">{s.source}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .glance__pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .glance__pillar {
+    display: grid;
+    gap: var(--space-m);
+    align-content: start;
+    justify-items: start;
+    padding: var(--space-2xl) var(--space-l);
+  }
+  .glance__pillar h2 {
+    font-size: clamp(1.7rem, 1rem + 1.8vw, 2.6rem);
+  }
+  .glance__pillar .link-arrow {
+    align-self: end;
+  }
+  .glance__pillar--1 {
+    background: var(--peach);
+  }
+  .glance__pillar--2 {
+    background: var(--sage);
+  }
+  .glance__pillar--3 {
+    background: var(--yellow);
+  }
+  @media (min-width: 1100px) {
+    .glance__pillar--1 {
+      padding-left: var(--map-lane);
+    }
+    .glance__pillars {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.1fr);
+    }
+  }
+  @media (max-width: 900px) {
+    .glance__pillars {
+      grid-template-columns: 1fr;
+    }
+    .glance__pillar {
+      padding: var(--space-xl) var(--gutter);
+    }
+  }
+  .glance__numbers {
+    padding-block: var(--space-3xl);
+  }
+  .glance__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2xl) var(--space-l);
+  }
+  @media (max-width: 900px) {
+    .glance__stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .glance__stats li {
+    display: grid;
+    gap: var(--space-2xs);
+    align-content: start;
+  }
+  .glance__value {
+    font-size: clamp(1.9rem, 1.2rem + 2.3vw, 3.05rem);
+    color: var(--yellow);
+    white-space: nowrap;
+  }
+  .glance__label {
+    text-wrap: pretty;
+    line-height: 1.35;
+  }
+</style>

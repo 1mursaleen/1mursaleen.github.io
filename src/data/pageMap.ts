@@ -9,10 +9,16 @@ export interface MapItem {
 /** The homepage's sections, shared by its thin section bar and its map. */
 export const homeSections: MapItem[] = [
   { id: 'top', label: 'Intro' },
-  { id: 'deliver', label: 'Delivery' },
   { id: 'work', label: 'Work' },
+  { id: 'stacks', label: 'Stacks' },
+  { id: 'deliver', label: 'AI delivery' },
+  { id: 'writing', label: 'Writing' },
+  { id: 'services', label: 'Services' },
   { id: 'volunteering', label: 'Volunteering' },
+  { id: 'reading', label: 'Reading' },
+  { id: 'faq', label: 'FAQ' },
   { id: 'contact', label: 'Contact' },
+  { id: 'agent-ready', label: 'For agents' },
 ];
 
 /**

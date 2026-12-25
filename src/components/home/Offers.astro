@@ -1,0 +1,73 @@
+---
+/** Ways to work together: the four services, VibeCode Rescue in yellow. */
+import { services } from '../../data/services';
+import { buildMailto } from '../../lib/hire';
+const engagementFor = (id: string) => (id === 'leadership' ? 'leadership-role' : id === 'advisory' ? 'advisory' : 'fixed-scope-delivery');
+---
+
+<section class="section offers" id="services">
+  <div class="container">
+    <header class="offers__head">
+      <p class="eyebrow"><span class="num">05</span> / Ways to work together</p>
+      <h2 class="display display-3">Lead your org. Or ship your <em>module.</em></h2>
+    </header>
+    <ol class="offers__list">
+      {services.map((s) => (
+        <li class:list={['offers__row', { 'offers__row--rescue': s.page }]}>
+          <span class="mono num">{s.tier}</span>
+          <h3 class="display display-4">{s.title}</h3>
+          <div class="offers__what">
+            <p class="offers__tagline">{s.tagline}</p>
+            <p>{s.fit}</p>
+            <div class="offers__actions">
+              <a class="link-arrow" href={s.page ?? `/services/#${s.id}`}>View scope <span class="arrow">↗</span></a>
+              <a class="link-arrow" href={s.page ? `${s.page}#assessment` : buildMailto({ engagement: engagementFor(s.id) })}>Enquire <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .offers__head {
+    display: grid;
+    gap: var(--space-m);
+    margin-bottom: var(--space-2xl);
+  }
+  .offers__row {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-l);
+    padding: var(--space-l) var(--space-m);
+    border-top: 2px solid var(--ink);
+  }
+  .offers__row--rescue {
+    background: var(--yellow);
+  }
+  .offers__what {
+    display: grid;
+    gap: var(--space-s);
+  }
+  .offers__tagline {
+    font-size: var(--step-1);
+    line-height: 1.35;
+  }
+  .offers__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+  }
+  .offers__row--rescue .link-arrow:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  @media (max-width: 760px) {
+    .offers__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-s);
+      padding-inline: var(--space-s);
+    }
+  }
+</style>

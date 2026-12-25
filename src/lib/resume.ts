@@ -70,7 +70,8 @@ export function toJsonResume() {
     ],
     languages: [{ language: 'English', fluency: 'Professional' }, { language: 'Urdu', fluency: 'Native' }],
     interests: [{ name: 'Reading', keywords: booksRead.map((b) => b.title) }],
-    projects: caseStudies
+    projects: [
+      ...caseStudies
       .sort((a, b) => a.order - b.order)
       .map((cs) => ({
         name: cs.title,
@@ -83,6 +84,9 @@ export function toJsonResume() {
         entity: cs.client,
         type: 'application',
       })),
+      // No case study yet, so only the confirmed facts.
+      { name: gurupro.name, description: gurupro.body, keywords: [gurupro.stack], url: gurupro.url, type: 'application' },
+    ],
     meta: {
       canonical: `${profile.site}/resume.json`,
       version: 'v1.0.0',

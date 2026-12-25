@@ -8,7 +8,7 @@ const mailto = buildMailto();
 <section class="section section--line contact" id="contact">
   <div class="container contact__grid">
     <SectionHeader
-      n="05"
+      n="08"
       label="Contact"
       title="Let’s <em>talk.</em>"
       lede="If you are deciding whether I can lead your engineering org or ship your product, write to me. I reply myself."
@@ -26,6 +26,11 @@ const mailto = buildMailto();
 </section>
 
 <style>
+  .contact {
+    background: var(--yellow);
+    --line: var(--ink);
+    --fg-muted: var(--ink);
+  }
   .contact__grid {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);

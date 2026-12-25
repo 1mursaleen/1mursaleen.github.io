@@ -1,9 +1,6 @@
 ---
 import { profile } from '../../data/profile';
-interface Props {
-  items?: readonly string[];
-}
-const { items = profile.marquee } = Astro.props;
+const items = profile.marquee;
 ---
 
 <div class="marquee" aria-hidden="true">

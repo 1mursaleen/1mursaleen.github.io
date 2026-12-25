@@ -4,7 +4,7 @@ import { timeline } from '../data/timeline';
 import { caseStudies } from '../data/caseStudies';
 import { stats } from '../data/stats';
 import { clients } from '../data/clients';
-import { stackColumns, platformLayer } from '../data/stack';
+import { gurupro, rangeLevels, stackColumns, platformLayer } from '../data/stack';
 import { aiThesis, principles, toolchain } from '../data/aiSystem';
 import { evidence, evidenceAnswer } from '../data/evidence';
 import { impactThread, volunteer, impactSummary } from '../data/impact';
@@ -80,12 +80,14 @@ export const GET: APIRoute = () => {
   evidence.forEach((e) => p(`- [${e.kind}] ${e.source}: ${e.claim}`));
   p(evidenceAnswer);
 
-  h('Dual-stack proof map');
+  h('Range and depth');
+  p(`${gurupro.name} (${gurupro.url}): ${gurupro.body}`);
+  rangeLevels.forEach((l) => p(`- ${l.how}: ${l.what.join(', ')}. ${l.note}.`));
   stackColumns.forEach((c) => {
     p(`### ${c.title}`);
     p(`Proven on: ${c.provenOn.join(', ')}. Backend: ${c.backend.join(', ')}. Frontend: ${c.frontend.join(', ')}. Data: ${c.data.join(', ')}. Languages: ${c.languages.join(', ')}.`);
   });
-  p(`Platform layer (both stacks): ${Object.entries(platformLayer).map(([k, v]) => `${k}: ${v.join(', ')}`).join('; ')}.`);
+  p(`Platform layer (across stacks): ${Object.entries(platformLayer).map(([k, v]) => `${k}: ${v.join(', ')}`).join('; ')}.`);
 
   h('The thread through all of it');
   p(impactSummary);

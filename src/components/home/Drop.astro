@@ -45,8 +45,8 @@ const [p1, p2, p3] = profile.pillars;
 
     <!-- Beat 4: closing -->
     <div class="drop__beat drop__beat--tc" data-beat="0.86-1">
-      <p class="drop__title drop__title--center">Everything below<br />is <em>the evidence.</em></p>
-      <p class="mono drop__hint drop__hint--center"><a href="#deliver">Start with how I deliver ↓</a></p>
+      <p class="drop__title drop__title--center">Everything above<br />is <em>the evidence.</em></p>
+      <p class="mono drop__hint drop__hint--center"><a href="#deliver">Start with how I deliver ↑</a></p>
     </div>
   </div>
 </section>
@@ -138,7 +138,7 @@ const [p1, p2, p3] = profile.pillars;
   }
   .drop__beat--tl {
     left: calc(var(--gutter) + 2vw);
-    top: var(--space-2xl);
+    top: calc(var(--nav-h) + var(--subnav-h) + var(--space-s));
   }
   .drop__beat--ml {
     left: calc(var(--gutter) + 2vw);
@@ -147,7 +147,7 @@ const [p1, p2, p3] = profile.pillars;
   }
   .drop__beat--tc {
     left: 50%;
-    top: var(--space-xl);
+    bottom: var(--space-2xl);
     transform: translate(-50%, var(--beat-y, 0px));
     text-align: center;
     max-width: 52rem;
@@ -242,6 +242,10 @@ const [p1, p2, p3] = profile.pillars;
   }
 
   @media (max-width: 700px) {
+    /* Keep the scroll hint under the opening title, not on top of it */
+    .drop__beat--wide {
+      bottom: calc(var(--space-xl) + 3rem);
+    }
     .drop__beat {
       max-width: calc(100vw - 2 * var(--gutter));
       padding: var(--space-m);

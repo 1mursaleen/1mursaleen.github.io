@@ -7,9 +7,9 @@ import abbr from './src/integrations/abbr';
 export default defineConfig({
   site: 'https://1mursaleen.github.io',
   trailingSlash: 'always',
-  // Sources used to be its own page; old links land on the section.
-  redirects: { '/sources/': '/services/#sources' },
-  integrations: [mdx(), sitemap({ filter: (page) => !['/ai/', '/demo/'].includes(new URL(page).pathname) }), abbr()],
+  // Sources used to be its own page; old links land on the section. /demo/ was the trial address of the homepage.
+  redirects: { '/sources/': '/services/#sources', '/demo/': '/' },
+  integrations: [mdx(), sitemap({ filter: (page) => new URL(page).pathname !== '/ai/' }), abbr()],
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   fonts: [
     {

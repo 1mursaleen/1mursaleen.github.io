@@ -1,7 +1,7 @@
 import { profile } from '../data/profile';
 import { timeline } from '../data/timeline';
 import { caseStudies } from '../data/caseStudies';
-import { stackColumns, platformLayer } from '../data/stack';
+import { gurupro, rangeLevels, stackColumns, platformLayer } from '../data/stack';
 import { volunteer } from '../data/impact';
 import { booksRead } from '../data/books';
 import { expandText } from './abbr';
@@ -56,6 +56,10 @@ export function toJsonResume() {
         level: 'Senior',
         keywords: [...c.backend, ...c.frontend, ...c.data, ...c.languages],
       })),
+      { name: gurupro.stack, level: 'Built at enterprise level', keywords: [gurupro.name] },
+      ...rangeLevels
+        .filter((l) => l.how !== 'Senior depth')
+        .map((l) => ({ name: l.what.join(', '), level: l.how, keywords: l.what })),
       { name: 'Platform', level: 'Senior', keywords: [...platformLayer.cloud, ...platformLayer.integration, ...platformLayer.payments, ...platformLayer.delivery] },
       {
         name: 'AI-orchestrated delivery',

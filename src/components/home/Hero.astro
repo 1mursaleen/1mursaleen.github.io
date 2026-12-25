@@ -5,12 +5,8 @@
  * and the credibility strip in IntroFacts.
  */
 import GlHost from '../gl/GlHost.astro';
-import { profile as current } from '../../data/profile';
+import { profile } from '../../data/profile';
 import { buildMailto } from '../../lib/hire';
-interface Props {
-  profile?: { name: string; positioning: string; intro: readonly string[]; role?: string };
-}
-const profile: NonNullable<Props['profile']> = Astro.props.profile ?? current;
 const mailto = buildMailto();
 ---
 
@@ -20,7 +16,7 @@ const mailto = buildMailto();
       <p class="eyebrow hero__kicker"><span class="live" aria-hidden="true">●</span> {profile.positioning}</p>
       <h1 class="display hero__title">
         <span class="hero__name">{profile.name}</span>
-        <span class="hero__line">I’m an {profile.role ?? 'engineering leader'} who <em>ships with agents.</em></span>
+        <span class="hero__line">I’m an engineering and digital transformation leader who <em>ships with agents.</em></span>
       </h1>
       <div class="hero__intro">
         {profile.intro.map((para) => <p class="lede">{para}</p>)}

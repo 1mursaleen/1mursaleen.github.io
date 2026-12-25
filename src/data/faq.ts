@@ -17,8 +17,8 @@ export const faqs: Faq[] = [
     audience: 'humans',
   },
   {
-    q: 'Laravel or Node.js?',
-    a: 'Both, at senior depth, each proven on national or enterprise-scale production systems: Laravel on the NHCC asset platform and Avelios modules; Node.js/TypeScript on the Eutelsat operations dashboard and the ISN platform. Vue/Nuxt and React/Next on the front.',
+    q: 'Which technologies do you work with?',
+    a: 'The ones the product needs. I built GuruPro on Ruby on Rails at enterprise level with no prior Rails experience, freelanced on Go and Rust projects, and worked alongside teams in Flutter, React Native, Python, C, C#, C++ and others. Laravel or Node.js? Both, at senior depth, each proven on national or enterprise-scale production systems: Laravel on the NHCC asset platform and Avelios modules; Node.js/TypeScript on the Eutelsat operations dashboard and the ISN platform. Vue/Nuxt and React/Next on the front.',
     audience: 'both',
   },
   {

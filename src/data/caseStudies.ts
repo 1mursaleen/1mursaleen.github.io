@@ -7,7 +7,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'Asset performance management for a Kingdom’s hospitals',
     accentWord: 'Kingdom’s',
     client: 'Saudi Ministry of Health, via Ascend',
-    clientMeta: 'Ascend Healthcare Solutions · Al Fozan Group · GE Healthcare partner in KSA',
+    clientMeta: 'Ascend Healthcare Solutions · Al Fozan Group · GE HealthCare partner in KSA',
     program: 'National Health Command Center (NHCC)',
     period: '2020 – Dec 2022',
     employer: 'Ascend Healthcare Solutions, KSA',

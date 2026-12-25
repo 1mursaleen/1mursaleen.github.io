@@ -6,7 +6,8 @@ const src = await readFile(new URL('../src/data/abbr.ts', import.meta.url), 'utf
 const ABBR = Object.fromEntries([...src.matchAll(/^\s+'?([\w/-]+)'?:\s+(['"])(.*?)\2,$/gm)].map((m) => [m[1], m[3]]));
 const keys = Object.keys(ABBR).sort((a, b) => b.length - a.length);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
-const re = new RegExp(`(?<![\\w/-])(${keys.map(esc).join('|')})(s?)(?![\\w/-])`, 'g');
+// Same rule as ABBR_RE in src/lib/abbr.ts: the company name "GE HealthCare" is not an abbreviation use.
+const re = new RegExp(`(?<![\\w/-])(${keys.map(esc).join('|')})(s?)(?![\\w/-])(?!(?<=\\bGE) Health[Cc]are)`, 'g');
 
 async function walk(d) {
   const out = [];

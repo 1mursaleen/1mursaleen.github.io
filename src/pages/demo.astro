@@ -8,6 +8,7 @@ import Base from '../layouts/Base.astro';
 import Marquee from '../components/ui/Marquee.astro';
 import SectionNav from '../components/ui/SectionNav.astro';
 import { demoSections } from '../data/pageMap';
+import { rangeProfile, rangeStacks } from '../data/range';
 import Hero from '../components/home/Hero.astro';
 import Glance from '../components/demo/Glance.astro';
 import Stacks from '../components/demo/Stacks.astro';
@@ -24,14 +25,14 @@ import Writing from '../components/home/Writing.astro';
 import Reading from '../components/demo/Reading.astro';
 ---
 
-<Base noindex sections={demoSections}>
+<Base noindex positioning={rangeProfile.positioning} positioningShort={rangeProfile.positioningShort} sections={demoSections}>
   <SectionNav items={demoSections} />
   <main>
     <!-- 1 Who I am, readable in the first screens -->
-    <Hero />
+    <Hero profile={rangeProfile} />
     <Glance />
-    <IntroFacts />
-    <Marquee />
+    <IntroFacts stacks={rangeStacks} />
+    <Marquee items={rangeProfile.marquee} />
     <!-- Proof of each pillar, in the pillars' order -->
     <Journey />
     <Stacks />

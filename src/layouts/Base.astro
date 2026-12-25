@@ -14,6 +14,10 @@ import { personJsonLd } from '../lib/seo';
 
 interface Props {
   title?: string;
+  /** Role line in the browser tab of a page without its own title */
+  positioning?: string;
+  /** Role line beside the name in the top bar */
+  positioningShort?: string;
   description?: string;
   ogType?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
@@ -26,6 +30,8 @@ interface Props {
 
 const {
   title,
+  positioning = profile.positioning,
+  positioningShort,
   description = profile.oneLiner,
   ogType = 'website',
   jsonLd,
@@ -33,7 +39,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — ${profile.positioning}`;
+const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — ${positioning}`;
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 // /ai/ is the homepage at a second address: search engines get the root, shared links keep /ai/.
 const canonical = Astro.url.pathname === '/ai/' ? new URL('/', Astro.site) : pageUrl;
@@ -95,7 +101,7 @@ const ld = jsonLd ?? personJsonLd();
   </head>
   <body>
     <canvas id="gl" aria-hidden="true"></canvas>
-    <Nav />
+    <Nav role={positioningShort} />
     {sections.length > 1 && <SectionMap items={sections} />}
     <slot />
     <Footer />

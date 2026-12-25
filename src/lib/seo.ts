@@ -1,5 +1,6 @@
 import { profile } from '../data/profile';
 import { rescue, rescueOffers, rescueFaqs } from '../data/rescue';
+import { gurupro, rangeLevels } from '../data/stack';
 import type { CaseStudy } from '../data/types';
 
 export function personJsonLd() {
@@ -28,9 +29,8 @@ export function personJsonLd() {
       'PHP',
       'Node.js',
       'TypeScript',
-      'Ruby on Rails',
-      'Go',
-      'Rust',
+      gurupro.stack,
+      ...rangeLevels.filter((l) => l.how !== 'Senior depth').flatMap((l) => l.what),
       'AI-orchestrated software delivery',
       'Healthcare systems',
       'Satellite ground segment software',

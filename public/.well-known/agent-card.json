@@ -1,8 +1,8 @@
 {
   "name": "M. Mursaleen",
-  "description": "Engineering and digital transformation leader and generalist software developer who ships with agents. Ten years of software where failure isn't an option: asset platforms inside Saudi Arabia's National Health Command Center (NHCC), the operations dashboard for Eutelsat's satellite ground estate, hospital-system modules for Germany's largest clinics. Directs ~80 engineers through team leads; works in the stack the product needs: senior in both PHP/Laravel and Node.js/TypeScript, built GuruPro on Ruby on Rails at enterprise level, freelance work in Go and Rust; runs the full software lifecycle agentically, from product requirement document (PRD) to delivery.",
+  "description": "Engineering and digital transformation leader and generalist software developer who ships with agents. Ten years of software where failure isn't an option: asset platforms inside Saudi Arabia's National Health Command Center (NHCC), the operations dashboard for Eutelsat's satellite ground estate, hospital-system modules for Germany's largest clinics. Directs ~80 engineers through team leads; works in the stack the product needs: senior in both PHP/Laravel and Node.js/TypeScript, built GuruPro on Ruby on Rails at enterprise level, freelance work in Go and Rust, and work alongside teams in Flutter, React Native, Python, C, C# and C++; runs the full software lifecycle agentically, from product requirement document (PRD) to delivery.",
   "url": "https://1mursaleen.github.io",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "provider": {
     "organization": "M. Mursaleen",
     "url": "https://1mursaleen.github.io"

@@ -1,0 +1,65 @@
+---
+import { faqs as allFaqs } from '../../data/faq';
+const faqs = allFaqs.filter((f) => f.audience !== 'agents');
+---
+
+<section class="section section--line faq" id="faq">
+  <div class="container faq__grid">
+    <div>
+      <p class="eyebrow"><span class="num">07</span> / FAQ</p>
+      <h2 class="display display-3">Questions I get <em>asked.</em></h2>
+    </div>
+    <div class="faq__list">
+      {faqs.map((f) => (
+        <div class="faq__item" data-reveal="fade">
+          <h3 class="faq__q">{f.q}</h3>
+          <p class="faq__a">{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .faq__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .faq__grid h2 {
+    font-size: var(--step-4);
+    margin-top: var(--space-m);
+  }
+  .faq__list {
+    border-top: 1px solid var(--line);
+  }
+  .faq__item {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-s) var(--space-l);
+    padding-block: var(--space-m);
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 700px) {
+    .faq__item {
+      grid-template-columns: 1fr;
+    }
+  }
+  .faq__q {
+    font-family: var(--font-display), sans-serif;
+    font-weight: var(--w-bold);
+    text-transform: uppercase;
+    font-size: var(--step-1);
+    letter-spacing: -0.02em;
+  }
+  .faq__a {
+    color: var(--fg);
+    max-width: 70ch;
+  }
+</style>

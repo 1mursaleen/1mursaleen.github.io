@@ -1,0 +1,68 @@
+---
+/** The thread through all of it: mission-driven work, paid. Volunteering follows it. */
+import { places } from '../../data/places';
+import { impactThread, threadTitle, impactSummary } from '../../data/impact';
+---
+
+<div class="impact">
+  <p class="eyebrow">{threadTitle}</p>
+  <p class="lede">{impactSummary}</p>
+  <ol class="impact__stops">
+    {impactThread.map((s) => (
+      <li>
+        <p class="mono-sm">{s.era} · {places[s.placeId].name}</p>
+        <h3 class="display display-5">{s.title}</h3>
+        <p>{s.body}</p>
+        {s.link && <a class="link-arrow" href={s.link.href} target="_blank" rel="noopener">{s.link.label} <span class="arrow">↗</span></a>}
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .impact {
+    margin-top: var(--space-3xl);
+    display: grid;
+    gap: var(--space-m);
+  }
+  .impact__stops {
+    margin-top: var(--space-l);
+    border-top: 3px solid var(--ink);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-l);
+  }
+  .impact__stops li {
+    position: relative;
+    display: grid;
+    gap: var(--space-xs);
+    align-content: start;
+    justify-items: start;
+    padding-top: var(--space-l);
+  }
+  .impact__stops li::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+  }
+  @media (max-width: 760px) {
+    .impact__stops {
+      grid-template-columns: 1fr;
+      border-top: 0;
+      border-left: 3px solid var(--ink);
+      padding-left: var(--space-m);
+    }
+    .impact__stops li {
+      padding-top: 0;
+    }
+    .impact__stops li::before {
+      top: 0;
+      left: calc(-1 * var(--space-m) - 10px);
+    }
+  }
+</style>

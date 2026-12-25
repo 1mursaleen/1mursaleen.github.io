@@ -53,6 +53,10 @@ All content is server-rendered and visible without JavaScript. Motion only adds 
 
 The homepage is also served at `/ai/` (GitHub Pages redirects `/ai` there), so a shared link signals AI at a glance. `src/pages/ai.astro` renders `index.astro`; there is no second copy to maintain. Its canonical URL is the root and it is left out of the sitemap.
 
+## The /demo address
+
+`/demo/` is the reorganized homepage on trial (`src/pages/demo.astro`, `src/components/demo/`). It keeps every piece of the current homepage. It is `noindex` and left out of the sitemap. When it is approved, move those components over their counterparts in `src/components/home/`, make `demoSections` the `homeSections`, point the stack link in `src/data/rescue.ts` at `/#stacks`, and delete the demo.
+
 ## Sources
 
 The source list (`src/data/sources.ts`) is a section of the Services page, `/services/#sources`. `/sources/` redirects there (`redirects` in `astro.config.mjs`).

@@ -1,0 +1,114 @@
+---
+/** The dual-stack proof map as one side-by-side table, with the shared platform layer under it. */
+import { stackColumns, platformLayer } from '../../data/stack';
+const rows: { key: keyof (typeof stackColumns)[0]; label: string }[] = [
+  { key: 'provenOn', label: 'Proven on' },
+  { key: 'backend', label: 'Backend' },
+  { key: 'frontend', label: 'Frontend pairing' },
+  { key: 'data', label: 'Data' },
+  { key: 'languages', label: 'Languages' },
+];
+---
+
+<section class="section stacks" id="stacks">
+  <div class="container">
+    <header class="stacks__head">
+      <p class="eyebrow"><span class="num">03</span> / Dual-stack proof map</p>
+      <h2 class="display display-3">Senior in <em>both</em> stacks. Proven in production on each.</h2>
+      <p class="lede">Most engineers are senior in one ecosystem and conversational in the other. Each column is backed by national or enterprise-scale systems I shipped.</p>
+    </header>
+    <div class="stacks__table">
+      <div class="stacks__row stacks__row--head">
+        <span></span>
+        {stackColumns.map((c) => <h3 class="display display-4">{c.title}</h3>)}
+      </div>
+      {rows.map((r) => (
+        <div class:list={['stacks__row', { 'stacks__row--proof': r.key === 'provenOn' }]}>
+          <p class="mono-sm">{r.label}</p>
+          {stackColumns.map((c) => (
+            <ul data-stack={c.title}>{(c[r.key] as string[]).map((v) => <li>{v}</li>)}</ul>
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="stacks__platform">
+      <p class="eyebrow">Platform layer, both stacks</p>
+      <dl>
+        {Object.entries(platformLayer).map(([k, v]) => (
+          <div>
+            <dt class="mono-sm">{k}</dt>
+            <dd>{v.join(' · ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stacks {
+    background: var(--sage);
+    --line: rgba(2, 32, 22, 0.22);
+  }
+  .stacks__head {
+    display: grid;
+    gap: var(--space-m);
+    margin-bottom: var(--space-2xl);
+  }
+  .stacks__row {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-l);
+    padding-block: var(--space-m);
+    border-top: 1px solid var(--line);
+  }
+  .stacks__row--head {
+    border-top: 0;
+  }
+  .stacks__row ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2em 1.1em;
+  }
+  .stacks__row--proof ul {
+    display: grid;
+    font-family: var(--font-display), sans-serif;
+    font-weight: var(--w-bold);
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+  .stacks__platform {
+    margin-top: var(--space-2xl);
+    background: var(--paper);
+    padding: var(--space-l);
+    display: grid;
+    gap: var(--space-m);
+  }
+  .stacks__platform dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: var(--space-l);
+  }
+  .stacks__platform dd {
+    margin: 0.4em 0 0;
+  }
+  @media (max-width: 760px) {
+    .stacks__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-s);
+    }
+    .stacks__row--head {
+      display: none;
+    }
+    .stacks__row ul::before {
+      content: attr(data-stack);
+      width: 100%;
+      font-family: var(--font-sans), sans-serif;
+      font-size: var(--step--1);
+      font-weight: 400;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+</style>

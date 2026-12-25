@@ -15,6 +15,21 @@ export const homeSections: MapItem[] = [
   { id: 'contact', label: 'Contact' },
 ];
 
+/** Sections of the reorganized homepage being tried out at /demo/. */
+export const demoSections: MapItem[] = [
+  { id: 'top', label: 'Intro' },
+  { id: 'work', label: 'Work' },
+  { id: 'stacks', label: 'Stacks' },
+  { id: 'deliver', label: 'AI delivery' },
+  { id: 'writing', label: 'Writing' },
+  { id: 'services', label: 'Services' },
+  { id: 'volunteering', label: 'Volunteering' },
+  { id: 'reading', label: 'Reading' },
+  { id: 'faq', label: 'FAQ' },
+  { id: 'contact', label: 'Contact' },
+  { id: 'agent-ready', label: 'For agents' },
+];
+
 /**
  * Short map labels for long-form headings, keyed by the heading as written in the MDX.
  * A heading that is not listed shows in full and wraps.

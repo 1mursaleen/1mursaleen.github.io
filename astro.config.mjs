@@ -9,7 +9,7 @@ export default defineConfig({
   trailingSlash: 'always',
   // Sources used to be its own page; old links land on the section.
   redirects: { '/sources/': '/services/#sources' },
-  integrations: [mdx(), sitemap({ filter: (page) => new URL(page).pathname !== '/ai/' }), abbr()],
+  integrations: [mdx(), sitemap({ filter: (page) => !['/ai/', '/demo/'].includes(new URL(page).pathname) }), abbr()],
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   fonts: [
     {

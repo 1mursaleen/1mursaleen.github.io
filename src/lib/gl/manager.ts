@@ -20,6 +20,8 @@ interface Slot {
   host: HTMLElement;
   mod: SceneModule;
   active: boolean;
+  /** Inside [data-gl-exclusive]: hosts stacked on top of each other, one shown at a time */
+  exclusive: boolean;
   rect: DOMRect;
 }
 
@@ -94,7 +96,7 @@ export class GLManager {
   }
 
   add(host: HTMLElement, mod: SceneModule) {
-    const slot: Slot = { host, mod, active: false, rect: host.getBoundingClientRect() };
+    const slot: Slot = { host, mod, active: false, exclusive: !!host.closest('[data-gl-exclusive]'), rect: host.getBoundingClientRect() };
     this.slots.push(slot);
     this.io.observe(host);
     host.classList.add('is-live');
@@ -144,6 +146,8 @@ export class GLManager {
     this.renderer.clear();
     for (const s of this.slots) {
       if (!s.active) continue;
+      // Stacked hosts share one rect: draw only the one CSS is showing.
+      if (s.exclusive && getComputedStyle(s.host).opacity === '0') continue;
       const r = s.host.getBoundingClientRect();
       s.rect = r;
       if (r.bottom < 0 || r.top > H || r.width === 0 || r.height === 0) continue;

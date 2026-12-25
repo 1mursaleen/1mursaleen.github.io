@@ -2,7 +2,8 @@ import { ABBR, ABBR_KEYS } from '../data/abbr';
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 // Word-boundary match that tolerates hyphens/slashes inside keys and an optional plural "s".
-export const ABBR_RE = new RegExp(`(?<![\\w/-])(${ABBR_KEYS.map(esc).join('|')})(s?)(?![\\w/-])`, 'g');
+// "GE HealthCare" is a company name, so its GE is left alone.
+export const ABBR_RE = new RegExp(`(?<![\\w/-])(${ABBR_KEYS.map(esc).join('|')})(s?)(?![\\w/-])(?!(?<=\\bGE) Health[Cc]are)`, 'g');
 
 /** Plain-text expansion: first use per `seen` set becomes "Full form (ABBR)". */
 export function expandText(text: string, seen: Set<string> = new Set()): string {
